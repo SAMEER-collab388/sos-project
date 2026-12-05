@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Safety Contacts | Campus SOS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Inter",sans-serif;
+    background:#f4f1eb;
+    color:#171715;
+    min-height:100vh;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    font-family:inherit;
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+
+    width:245px;
+
+    padding:24px 16px;
+
+    background:#151514;
+    color:#a8a49b;
+
+    border-right:1px solid #292824;
+
+    display:flex;
+    flex-direction:column;
+
+    z-index:1000;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:5px 8px 24px;
+}
+
+.brand-logo{
+    width:42px;
+    height:42px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:12px;
+
+    background:#c9a76a;
+    color:#151514;
+
+    font-size:20px;
+    font-weight:900;
+}
+
+.brand-title{
+    color:#fff;
+
+    font-size:13px;
+    font-weight:800;
+
+    letter-spacing:.08em;
+}
+
+.brand-subtitle{
+    margin-top:4px;
+
+    color:#77736c;
+
+    font-size:7px;
+    font-weight:700;
+
+    letter-spacing:.16em;
+}
+
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:11px;
+
+    background:#201f1c;
+
+    border:1px solid #34312c;
+
+    border-radius:14px;
+}
+
+.avatar{
+    width:37px;
+    height:37px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:#c9a76a;
+    color:#151514;
+
+    font-weight:900;
+}
+
+.user-info strong{
+    display:block;
+
+    color:#fff;
+
+    font-size:11px;
+}
+
+.user-info span{
+    display:block;
+
+    margin-top:3px;
+
+    color:#77736c;
+
+    font-size:8px;
+}
+
+.online-dot{
+    width:7px;
+    height:7px;
+
+    margin-left:auto;
+
+    border-radius:50%;
+
+    background:#5fc485;
+
+    box-shadow:0 0 10px #5fc485;
+}
+
+.navigation{
+    margin-top:20px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:4px;
+}
+
+.navigation a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    color:#918d85;
+
+    font-size:10px;
+    font-weight:600;
+
+    transition:.25s;
+}
+
+.navigation a:hover{
+    background:#292723;
+    color:#fff;
+}
+
+.navigation a.active{
+    background:#292723;
+    color:#fff;
+}
+
+.nav-icon{
+    width:20px;
+
+    text-align:center;
+
+    font-size:15px;
+}
+
+.sidebar-bottom{
+    margin-top:auto;
+
+    display:grid;
+    gap:8px;
+}
+
+.sidebar-btn{
+    padding:11px;
+
+    border-radius:10px;
+
+    border:1px solid #3a3731;
+
+    background:transparent;
+
+    color:#aaa59c;
+
+    cursor:pointer;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+.sidebar-sos{
+    background:#3a2021;
+
+    border-color:#673235;
+
+    color:#ffd7d9;
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main{
+    margin-left:245px;
+
+    padding:30px 40px;
+
+    max-width:1550px;
+}
+
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:26px;
+}
+
+.eyebrow{
+    font-size:8px;
+    font-weight:800;
+
+    letter-spacing:.17em;
+
+    color:#817d75;
+}
+
+.topbar h1{
+    margin-top:5px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:30px;
+    font-weight:800;
+}
+
+.system-status{
+    padding:9px 13px;
+
+    border-radius:20px;
+
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+
+    color:#4d9569;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+    position:relative;
+
+    overflow:hidden;
+
+    padding:34px;
+
+    min-height:230px;
+
+    border-radius:23px;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            #40382d 0%,
+            #25231f 35%,
+            #171715 75%
+        );
+
+    color:white;
+
+    box-shadow:
+        0 22px 55px rgba(30,27,21,.13);
+}
+
+.hero::after{
+    content:"";
+
+    position:absolute;
+
+    width:300px;
+    height:300px;
+
+    right:-100px;
+    top:-120px;
+
+    border:1px solid rgba(201,167,106,.18);
+
+    border-radius:50%;
+}
+
+.hero-content{
+    position:relative;
+
+    z-index:2;
+
+    max-width:650px;
+}
+
+.hero-badge{
+    display:inline-flex;
+
+    align-items:center;
+    gap:7px;
+
+    padding:7px 11px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.07);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    color:#d4c9b5;
+
+    font-size:8px;
+    font-weight:800;
+}
+
+.hero-content h2{
+    margin-top:14px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:42px;
+
+    line-height:1.08;
+}
+
+.hero-content h2 span{
+    color:#c9a76a;
+}
+
+.hero-content p{
+    margin-top:12px;
+
+    color:#aaa59d;
+
+    font-size:9px;
+
+    line-height:1.8;
+
+    max-width:570px;
+}
+
+
+/* =====================================================
+   SECTION
+===================================================== */
+
+.section{
+    margin-top:32px;
+}
+
+.section-head{
+    display:flex;
+
+    align-items:end;
+    justify-content:space-between;
+
+    margin-bottom:15px;
+}
+
+.section-title{
+    margin-top:5px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:22px;
+}
+
+.search-box{
+    width:220px;
+
+    padding:11px 13px;
+
+    border:1px solid #ded8cd;
+
+    border-radius:10px;
+
+    background:#fffdf9;
+
+    outline:none;
+
+    font-size:9px;
+
+    transition:.2s;
+}
+
+.search-box:focus{
+    border-color:#c9a76a;
+
+    box-shadow:
+        0 0 0 3px rgba(201,167,106,.12);
+}
+
+
+/* =====================================================
+   CONTACT GRID
+===================================================== */
+
+.contact-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:13px;
+}
+
+.contact-card{
+    padding:21px;
+
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+
+    border-radius:17px;
+
+    transition:.25s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.contact-card::after{
+    content:"";
+
+    position:absolute;
+
+    width:90px;
+    height:90px;
+
+    right:-45px;
+    bottom:-45px;
+
+    border-radius:50%;
+
+    background:#eee9df;
+}
+
+.contact-card:hover{
+    transform:translateY(-5px);
+
+    border-color:#c9a76a;
+
+    box-shadow:
+        0 18px 38px rgba(35,31,24,.09);
+}
+
+.contact-top{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+}
+
+.contact-icon{
+    width:46px;
+    height:46px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:13px;
+
+    background:#eee9df;
+
+    font-size:18px;
+}
+
+.availability{
+    display:flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    padding:6px 8px;
+
+    border-radius:20px;
+
+    background:#edf6ef;
+
+    color:#4d9569;
+
+    font-size:7px;
+    font-weight:800;
+}
+
+.availability-dot{
+    width:5px;
+    height:5px;
+
+    border-radius:50%;
+
+    background:#4d9569;
+}
+
+.contact-card h3{
+    margin-top:15px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:15px;
+}
+
+.role{
+    margin-top:5px;
+
+    color:#817d75;
+
+    font-size:8px;
+}
+
+.number{
+    margin-top:14px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:17px;
+
+    letter-spacing:.03em;
+}
+
+.description{
+    margin-top:6px;
+
+    min-height:35px;
+
+    color:#817d75;
+
+    font-size:8px;
+
+    line-height:1.6;
+}
+
+.contact-actions{
+    position:relative;
+
+    z-index:2;
+
+    display:flex;
+
+    gap:7px;
+
+    margin-top:16px;
+}
+
+.call-button,
+.message-button{
+    flex:1;
+
+    padding:10px;
+
+    border:0;
+
+    border-radius:9px;
+
+    cursor:pointer;
+
+    font-size:8px;
+    font-weight:800;
+
+    transition:.2s;
+}
+
+.call-button{
+    background:#171715;
+
+    color:white;
+}
+
+.call-button:hover{
+    background:#c9a76a;
+
+    color:#171715;
+}
+
+.message-button{
+    background:#eee9df;
+
+    color:#4c4942;
+}
+
+.message-button:hover{
+    background:#ded8cd;
+}
+
+
+/* =====================================================
+   EMERGENCY NUMBERS
+===================================================== */
+
+.emergency-strip{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:10px;
+
+    margin-top:13px;
+}
+
+.number-box{
+    padding:15px;
+
+    border-radius:13px;
+
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+}
+
+.number-box span{
+    display:block;
+
+    color:#817d75;
+
+    font-size:7px;
+}
+
+.number-box strong{
+    display:block;
+
+    margin-top:6px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:19px;
+}
+
+.number-box button{
+    margin-top:8px;
+
+    border:0;
+
+    background:none;
+
+    color:#9a762f;
+
+    cursor:pointer;
+
+    font-size:7px;
+    font-weight:800;
+}
+
+
+/* =====================================================
+   INFO AREA
+===================================================== */
+
+.info-grid{
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:13px;
+}
+
+.info-card{
+    padding:21px;
+
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+
+    border-radius:17px;
+}
+
+.info-card h3{
+    margin:6px 0 14px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:17px;
+}
+
+.info-item{
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:11px;
+
+    padding:11px 0;
+
+    border-bottom:1px solid #eee9df;
+}
+
+.info-item:last-child{
+    border-bottom:0;
+}
+
+.info-number{
+    min-width:27px;
+    height:27px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:#eee9df;
+
+    font-size:8px;
+    font-weight:900;
+}
+
+.info-item strong{
+    display:block;
+
+    font-size:9px;
+}
+
+.info-item p{
+    margin-top:3px;
+
+    color:#817d75;
+
+    font-size:8px;
+
+    line-height:1.5;
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal{
+    position:fixed;
+
+    inset:0;
+
+    z-index:5000;
+
+    display:grid;
+
+    place-items:center;
+
+    padding:20px;
+
+    background:rgba(0,0,0,.70);
+
+    backdrop-filter:blur(8px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.2s;
+}
+
+.modal.show{
+    opacity:1;
+
+    visibility:visible;
+}
+
+.modal-box{
+    width:min(430px,100%);
+
+    padding:28px;
+
+    background:#fffdf9;
+
+    border-radius:21px;
+
+    text-align:center;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.3);
+}
+
+.modal-icon{
+    width:65px;
+    height:65px;
+
+    margin:auto;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:#171715;
+
+    color:#c9a76a;
+
+    font-size:20px;
+}
+
+.modal-box h2{
+    margin-top:15px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:22px;
+}
+
+.modal-box p{
+    margin-top:7px;
+
+    color:#817d75;
+
+    font-size:9px;
+
+    line-height:1.7;
+}
+
+.modal-actions{
+    display:flex;
+
+    gap:8px;
+
+    margin-top:18px;
+}
+
+.modal-button{
+    flex:1;
+
+    padding:11px;
+
+    border:0;
+
+    border-radius:9px;
+
+    cursor:pointer;
+
+    font-size:9px;
+
+    font-weight:800;
+}
+
+.modal-cancel{
+    background:#eee9df;
+}
+
+.modal-confirm{
+    background:#171715;
+
+    color:white;
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast{
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    z-index:6000;
+
+    padding:12px 16px;
+
+    border-radius:10px;
+
+    background:#171715;
+
+    color:white;
+
+    font-size:9px;
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+    pointer-events:none;
+
+    transition:.25s;
+}
+
+.toast.show{
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1100px){
+
+    .contact-grid{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .emergency-strip{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:850px){
+
+    .sidebar{
+        width:72px;
+
+        padding:18px 9px;
+    }
+
+    .brand{
+        justify-content:center;
+    }
+
+    .brand-text,
+    .user-info,
+    .navigation .nav-text,
+    .sidebar-btn span{
+        display:none;
+    }
+
+    .user-box{
+        justify-content:center;
+    }
+
+    .navigation a{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:72px;
+
+        padding:22px;
+    }
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:650px){
+
+    .main{
+        padding:15px;
+    }
+
+    .topbar h1{
+        font-size:25px;
+    }
+
+    .system-status{
+        display:none;
+    }
+
+    .hero{
+        padding:27px;
+
+        min-height:280px;
+    }
+
+    .hero-content h2{
+        font-size:35px;
+    }
+
+    .section-head{
+        display:block;
+    }
+
+    .search-box{
+        width:100%;
+
+        margin-top:12px;
+    }
+
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .emergency-strip{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+<a href="index.html" class="brand">
+
+<div class="brand-logo">
+✦
+</div>
+
+<div class="brand-text">
+
+<div class="brand-title">
+CAMPUS SOS
+</div>
+
+<div class="brand-subtitle">
+SAFETY COMMAND CENTER
+</div>
+
+</div>
+
+</a>
+
+
+<div class="user-box">
+
+<div class="avatar">
+S
+</div>
+
+<div class="user-info">
+
+<strong>
+Sameer
+</strong>
+
+<span>
+BCA · Section D
+</span>
+
+</div>
+
+<div class="online-dot"></div>
+
+</div>
+
+
+<nav class="navigation">
+
+<a href="index.html">
+
+<span class="nav-icon">⌂</span>
+
+<span class="nav-text">
+Overview
+</span>
+
+</a>
+
+
+<a href="emergency.html">
+
+<span class="nav-icon">◉</span>
+
+<span class="nav-text">
+Emergency Hub
+</span>
+
+</a>
+
+
+<a href="map.html">
+
+<span class="nav-icon">⌖</span>
+
+<span class="nav-text">
+Campus Map
+</span>
+
+</a>
+
+
+<a href="report.html">
+
+<span class="nav-icon">▱</span>
+
+<span class="nav-text">
+Incident Report
+</span>
+
+</a>
+
+
+<a href="contacts.html" class="active">
+
+<span class="nav-icon">☎</span>
+
+<span class="nav-text">
+Safety Contacts
+</span>
+
+</a>
+
+
+<a href="guide.html">
+
+<span class="nav-icon">✚</span>
+
+<span class="nav-text">
+Safety Guide
+</span>
+
+</a>
+
+
+<a href="profile.html">
+
+<span class="nav-icon">◎</span>
+
+<span class="nav-text">
+Profile & Settings
+</span>
+
+</a>
+
+</nav>
+
+
+<div class="sidebar-bottom">
+
+<button
+class="sidebar-btn sidebar-sos"
+onclick="goEmergency()">
+
+🆘
+<span>
+Emergency SOS
+</span>
+
+</button>
+
+
+<button
+class="sidebar-btn"
+onclick="goProfile()">
+
+◐
+<span>
+Settings
+</span>
+
+</button>
+
+</div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+<header class="topbar">
+
+<div>
+
+<span class="eyebrow">
+CAMPUS / SAFETY DIRECTORY
+</span>
+
+<h1>
+Safety Contacts
+</h1>
+
+</div>
+
+
+<div class="system-status">
+● Contact directory ready
+</div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="hero-badge">
+● VERIFIED CAMPUS DIRECTORY
+</div>
+
+
+<h2>
+Help is always
+<br>
+<span>one call away.</span>
+</h2>
+
+
+<p>
+
+Quickly access campus security, medical assistance,
+administration and emergency services from one
+centralized safety directory.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CAMPUS CONTACTS
+===================================================== -->
+
+<section class="section">
+
+<div class="section-head">
+
+<div>
+
+<span class="eyebrow">
+CAMPUS RESPONSE TEAM
+</span>
+
+<h2 class="section-title">
+Campus contacts
+</h2>
+
+</div>
+
+
+<input
+type="text"
+id="searchInput"
+class="search-box"
+placeholder="Search contacts..."
+oninput="searchContacts()">
+
+</div>
+
+
+<div
+class="contact-grid"
+id="contactGrid">
+
+
+<!-- SECURITY -->
+
+<div
+class="contact-card"
+data-name="Campus Security">
+
+<div class="contact-top">
+
+<div class="contact-icon">
+🛡
+</div>
+
+<div class="availability">
+
+<span class="availability-dot"></span>
+
+24 × 7
+
+</div>
+
+</div>
+
+
+<h3>
+Campus Security
+</h3>
+
+<div class="role">
+Security & emergency response
+</div>
+
+<div class="number">
+Campus Desk
+</div>
+
+<div class="description">
+
+Primary contact for immediate safety
+concerns, suspicious activity and emergencies.
+
+</div>
+
+
+<div class="contact-actions">
+
+<button
+class="call-button"
+onclick="openCall('Campus Security')">
+
+☎ Call
+
+</button>
+
+<button
+class="message-button"
+onclick="sendMessage('Campus Security')">
+
+Message
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- MEDICAL -->
+
+<div
+class="contact-card"
+data-name="Medical Centre">
+
+<div class="contact-top">
+
+<div class="contact-icon">
+✚
+</div>
+
+<div class="availability">
+
+<span class="availability-dot"></span>
+
+Available
+
+</div>
+
+</div>
+
+
+<h3>
+Medical Centre
+</h3>
+
+<div class="role">
+Campus medical assistance
+</div>
+
+<div class="number">
+Medical Desk
+</div>
+
+<div class="description">
+
+For first aid, minor injuries and
+urgent medical assistance on campus.
+
+</div>
+
+
+<div class="contact-actions">
+
+<button
+class="call-button"
+onclick="openCall('Medical Centre')">
+
+☎ Call
+
+</button>
+
+<button
+class="message-button"
+onclick="sendMessage('Medical Centre')">
+
+Message
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- ADMIN -->
+
+<div
+class="contact-card"
+data-name="Administration">
+
+<div class="contact-top">
+
+<div class="contact-icon">
+▣
+</div>
+
+<div class="availability">
+
+<span class="availability-dot"></span>
+
+Online
+
+</div>
+
+</div>
+
+
+<h3>
+Administration
+</h3>
+
+<div class="role">
+Student support & administration
+</div>
+
+<div class="number">
+Admin Desk
+</div>
+
+<div class="description">
+
+Contact for official student support,
+campus issues and administrative assistance.
+
+</div>
+
+
+<div class="contact-actions">
+
+<button
+class="call-button"
+onclick="openCall('Administration')">
+
+☎ Call
+
+</button>
+
+<button
+class="message-button"
+onclick="sendMessage('Administration')">
+
+Message
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- WARDEN -->
+
+<div
+class="contact-card"
+data-name="Hostel Warden">
+
+<div class="contact-top">
+
+<div class="contact-icon">
+⌂
+</div>
+
+<div class="availability">
+
+<span class="availability-dot"></span>
+
+Available
+
+</div>
+
+</div>
+
+
+<h3>
+Hostel Warden
+</h3>
+
+<div class="role">
+Student residence support
+</div>
+
+<div class="number">
+Hostel Desk
+</div>
+
+<div class="description">
+
+For hostel-related emergencies,
+student safety and residence assistance.
+
+</div>
+
+
+<div class="contact-actions">
+
+<button
+class="call-button"
+onclick="openCall('Hostel Warden')">
+
+☎ Call
+
+</button>
+
+<button
+class="message-button"
+onclick="sendMessage('Hostel Warden')">
+
+Message
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- SECURITY OFFICER -->
+
+<div
+class="contact-card"
+data-name="Security Officer">
+
+<div class="contact-top">
+
+<div class="contact-icon">
+◉
+</div>
+
+<div class="availability">
+
+<span class="availability-dot"></span>
+
+On Duty
+
+</div>
+
+</div>
+
+
+<h3>
+Duty Officer
+</h3>
+
+<div class="role">
+Emergency coordination
+</div>
+
+<div class="number">
+Duty Desk
+</div>
+
+<div class="description">
+
+Coordinates immediate response during
+campus safety incidents.
+
+</div>
+
+
+<div class="contact-actions">
+
+<button
+class="call-button"
+onclick="openCall('Duty Officer')">
+
+☎ Call
+
+</button>
+
+<button
+class="message-button"
+onclick="sendMessage('Duty Officer')">
+
+Message
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- COUNSELLOR -->
+
+<div
+class="contact-card"
+data-name="Student Support">
+
+<div class="contact-top">
+
+<div class="contact-icon">
+✦
+</div>
+
+<div class="availability">
+
+<span class="availability-dot"></span>
+
+Available
+
+</div>
+
+</div>
+
+
+<h3>
+Student Support
+</h3>
+
+<div class="role">
+Student welfare & assistance
+</div>
+
+<div class="number">
+Support Desk
+</div>
+
+<div class="description">
+
+For student assistance, safety concerns
+and general support.
+
+</div>
+
+
+<div class="contact-actions">
+
+<button
+class="call-button"
+onclick="openCall('Student Support')">
+
+☎ Call
+
+</button>
+
+<button
+class="message-button"
+onclick="sendMessage('Student Support')">
+
+Message
+
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     EMERGENCY NUMBERS
+===================================================== -->
+
+<section class="section">
+
+<span class="eyebrow">
+NATIONAL EMERGENCY SERVICES
+</span>
+
+<h2 class="section-title">
+Emergency numbers
+</h2>
+
+
+<div class="emergency-strip">
+
+
+<div class="number-box">
+
+<span>
+POLICE
+</span>
+
+<strong>
+112
+</strong>
+
+<button
+onclick="openCall('Police Emergency')">
+
+CALL SERVICE →
+
+</button>
+
+</div>
+
+
+<div class="number-box">
+
+<span>
+AMBULANCE
+</span>
+
+<strong>
+108
+</strong>
+
+<button
+onclick="openCall('Ambulance')">
+
+CALL SERVICE →
+
+</button>
+
+</div>
+
+
+<div class="number-box">
+
+<span>
+FIRE
+</span>
+
+<strong>
+101
+</strong>
+
+<button
+onclick="openCall('Fire Emergency')">
+
+CALL SERVICE →
+
+</button>
+
+</div>
+
+
+<div class="number-box">
+
+<span>
+WOMEN HELPLINE
+</span>
+
+<strong>
+181</strong>
+
+<button
+onclick="openCall('Women Helpline')">
+
+CALL SERVICE →
+
+</button>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     INFORMATION
+===================================================== -->
+
+<section class="section">
+
+<div class="info-grid">
+
+
+<div class="info-card">
+
+<span class="eyebrow">
+WHEN TO CONTACT SECURITY
+</span>
+
+<h3>
+Campus safety situations
+</h3>
+
+
+<div class="info-item">
+
+<div class="info-number">
+01
+</div>
+
+<div>
+
+<strong>
+Immediate danger
+</strong>
+
+<p>
+Use SOS when you or another student needs immediate assistance.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="info-item">
+
+<div class="info-number">
+02
+</div>
+
+<div>
+
+<strong>
+Suspicious activity
+</strong>
+
+<p>
+Report suspicious people, objects or unsafe situations to security.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="info-item">
+
+<div class="info-number">
+03
+</div>
+
+<div>
+
+<strong>
+Medical emergency
+</strong>
+
+<p>
+Contact the medical centre and provide your location clearly.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="info-card">
+
+<span class="eyebrow">
+BEFORE MAKING A CALL
+</span>
+
+<h3>
+Keep these details ready
+</h3>
+
+
+<div class="info-item">
+
+<div class="info-number">
+01
+</div>
+
+<div>
+
+<strong>
+Your location
+</strong>
+
+<p>
+Tell the responder your building, floor or nearby landmark.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="info-item">
+
+<div class="info-number">
+02
+</div>
+
+<div>
+
+<strong>
+Nature of emergency
+</strong>
+
+<p>
+Briefly explain what happened and how many people need help.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="info-item">
+
+<div class="info-number">
+03
+</div>
+
+<div>
+
+<strong>
+Stay available
+</strong>
+
+<p>
+Keep your phone accessible so responders can contact you.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     CALL MODAL
+===================================================== -->
+
+<div
+class="modal"
+id="callModal">
+
+<div class="modal-box">
+
+<div class="modal-icon">
+☎
+</div>
+
+<span class="eyebrow">
+CONTACT CONFIRMATION
+</span>
+
+<h2 id="modalTitle">
+Contact
+</h2>
+
+<p id="modalText">
+Do you want to start a call?
+</p>
+
+
+<div class="modal-actions">
+
+<button
+class="modal-button modal-cancel"
+onclick="closeModal()">
+
+Cancel
+
+</button>
+
+<button
+class="modal-button modal-confirm"
+onclick="confirmCall()">
+
+Continue
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+class="toast"
+id="toast">
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let selectedContact = "";
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+function showToast(message){
+
+const toast =
+document.getElementById("toast");
+
+toast.textContent =
+message;
+
+toast.classList.add("show");
+
+setTimeout(()=>{
+
+toast.classList.remove("show");
+
+},2500);
+
+}
+
+
+/* =====================================================
+   CALL MODAL
+===================================================== */
+
+function openCall(name){
+
+selectedContact =
+name;
+
+document.getElementById(
+"modalTitle"
+).textContent =
+name;
+
+document.getElementById(
+"modalText"
+).textContent =
+"Do you want to start a call with " +
+name +
+"?";
+
+document
+.getElementById("callModal")
+.classList.add("show");
+
+}
+
+
+function closeModal(){
+
+document
+.getElementById("callModal")
+.classList.remove("show");
+
+}
+
+
+function confirmCall(){
+
+/*
+   Demo behavior:
+   Since college-specific contact
+   numbers are not yet configured,
+   the project does not dial a fake number.
+*/
+
+closeModal();
+
+showToast(
+"Calling " + selectedContact + "..."
+);
+
+}
+
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+function sendMessage(name){
+
+showToast(
+"Message option opened for " +
+name
+);
+
+}
+
+
+/* =====================================================
+   SEARCH CONTACTS
+===================================================== */
+
+function searchContacts(){
+
+const input =
+document.getElementById(
+"searchInput"
+);
+
+const query =
+input.value
+.toLowerCase()
+.trim();
+
+
+const cards =
+document.querySelectorAll(
+".contact-card"
+);
+
+
+cards.forEach(card=>{
+
+const name =
+card.dataset.name
+.toLowerCase();
+
+
+if(name.includes(query)){
+
+card.style.display =
+"block";
+
+}else{
+
+card.style.display =
+"none";
+
+}
+
+});
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function goEmergency(){
+
+window.location.href =
+"emergency.html";
+
+}
+
+
+function goProfile(){
+
+window.location.href =
+"profile.html";
+
+}
+
+
+/* =====================================================
+   CLOSE MODAL OUTSIDE
+===================================================== */
+
+document
+.getElementById("callModal")
+.addEventListener(
+"click",
+function(event){
+
+if(event.target === this){
+
+closeModal();
+
+}
+
+});
+
+
+/* =====================================================
+   ESC KEY
+===================================================== */
+
+document.addEventListener(
+"keydown",
+function(event){
+
+if(event.key === "Escape"){
+
+closeModal();
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

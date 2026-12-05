@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus SOS | Safety Command Center</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* ==============================
+           GLOBAL
+        ============================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f4f1eb;
+            color: #171715;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+
+        /* ==============================
+           SIDEBAR
+        ============================== */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+
+            width: 245px;
+
+            padding: 24px 16px;
+
+            background: #151514;
+            color: #a8a49b;
+
+            display: flex;
+            flex-direction: column;
+
+            z-index: 1000;
+
+            border-right: 1px solid #292824;
+        }
+
+
+        /* BRAND */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 5px 8px 24px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            display: grid;
+            place-items: center;
+
+            background: #c9a76a;
+            color: #151514;
+
+            font-size: 20px;
+            font-weight: 900;
+
+            box-shadow: 0 10px 30px rgba(201, 167, 106, .18);
+        }
+
+        .brand-title {
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .08em;
+        }
+
+        .brand-subtitle {
+            margin-top: 4px;
+
+            color: #77736c;
+
+            font-size: 7px;
+            font-weight: 700;
+
+            letter-spacing: .16em;
+        }
+
+
+        /* USER */
+
+        .user-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 11px;
+
+            background: #201f1c;
+            border: 1px solid #34312c;
+
+            border-radius: 14px;
+        }
+
+        .avatar {
+            width: 37px;
+            height: 37px;
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            background: #c9a76a;
+            color: #151514;
+
+            font-weight: 900;
+        }
+
+        .user-info strong {
+            display: block;
+
+            color: #ffffff;
+
+            font-size: 11px;
+        }
+
+        .user-info span {
+            display: block;
+
+            margin-top: 3px;
+
+            color: #77736c;
+
+            font-size: 8px;
+        }
+
+        .online-dot {
+            width: 7px;
+            height: 7px;
+
+            margin-left: auto;
+
+            border-radius: 50%;
+
+            background: #5fc485;
+
+            box-shadow: 0 0 10px #5fc485;
+        }
+
+
+        /* NAVIGATION */
+
+        .navigation {
+            margin-top: 20px;
+
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .navigation a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            color: #918d85;
+
+            font-size: 10px;
+            font-weight: 600;
+
+            transition: .25s ease;
+        }
+
+        .navigation a:hover {
+            background: #292723;
+            color: white;
+
+            transform: translateX(2px);
+        }
+
+        .navigation a.active {
+            background: #292723;
+            color: white;
+        }
+
+        .nav-icon {
+            width: 20px;
+
+            text-align: center;
+
+            font-size: 15px;
+        }
+
+
+        /* SIDEBAR BOTTOM */
+
+        .sidebar-bottom {
+            margin-top: auto;
+
+            display: grid;
+            gap: 8px;
+        }
+
+        .sidebar-btn {
+            border: 1px solid #3a3731;
+
+            background: transparent;
+
+            color: #aaa59c;
+
+            border-radius: 10px;
+
+            padding: 11px;
+
+            cursor: pointer;
+
+            font-size: 9px;
+            font-weight: 700;
+
+            transition: .2s;
+        }
+
+        .sidebar-btn:hover {
+            background: #292723;
+            color: white;
+        }
+
+        .sidebar-sos {
+            background: #3a2021;
+            border-color: #673235;
+            color: #ffd7d9;
+        }
+
+        .sidebar-sos:hover {
+            background: #522629;
+        }
+
+
+        /* ==============================
+           MAIN
+        ============================== */
+
+        .main {
+            margin-left: 245px;
+
+            padding: 30px 40px;
+
+            max-width: 1550px;
+        }
+
+
+        /* TOP */
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            font-size: 8px;
+            font-weight: 800;
+
+            letter-spacing: .17em;
+
+            color: #817d75;
+        }
+
+        .topbar h1 {
+            margin-top: 5px;
+
+            font-family: "Manrope", sans-serif;
+
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .system-status {
+            padding: 9px 13px;
+
+            border-radius: 20px;
+
+            background: #fffdf9;
+            border: 1px solid #ded8cd;
+
+            color: #4d9569;
+
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+
+        /* ==============================
+           HERO
+        ============================== */
+
+        .hero {
+            position: relative;
+
+            min-height: 375px;
+
+            padding: 48px;
+
+            overflow: hidden;
+
+            border-radius: 25px;
+
+            background:
+                radial-gradient(
+                    circle at 80% 25%,
+                    #51432f 0%,
+                    #302b23 35%,
+                    #1a1917 75%
+                );
+
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            box-shadow:
+                0 25px 60px rgba(30, 27, 21, .14);
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 400px;
+            height: 400px;
+
+            right: -160px;
+            top: -190px;
+
+            border: 1px solid rgba(201, 167, 106, .12);
+
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+
+            max-width: 650px;
+        }
+
+        .premium-label {
+            font-size: 8px;
+            font-weight: 800;
+
+            letter-spacing: .16em;
+        }
+
+        .premium-label span {
+            margin-left: 6px;
+
+            padding: 5px 7px;
+
+            background: #c9a76a;
+            color: #171715;
+
+            border-radius: 5px;
+        }
+
+        .hero h2 {
+            margin: 17px 0;
+
+            font-family: "Manrope", sans-serif;
+
+            font-size: clamp(40px, 5vw, 58px);
+            line-height: 1.02;
+
+            font-weight: 800;
+        }
+
+        .hero h2 span {
+            color: #c9a76a;
+        }
+
+        .hero-description {
+            max-width: 580px;
+
+            color: #aaa59d;
+
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        .hero-actions {
+            margin-top: 25px;
+
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+
+        /* SOS */
+
+        .sos-button {
+            width: 86px;
+            height: 86px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #c9343d;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 12px;
+            font-weight: 900;
+
+            box-shadow:
+                0 12px 45px rgba(201, 52, 61, .35);
+
+            animation: sosPulse 2.5s infinite;
+
+            transition: .2s;
+        }
+
+        .sos-button:hover {
+            transform: scale(1.06);
+        }
+
+        @keyframes sosPulse {
+
+            0% {
+                box-shadow: 0 0 0 0 rgba(201, 52, 61, .45);
+            }
+
+            70% {
+                box-shadow: 0 0 0 18px rgba(201, 52, 61, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(201, 52, 61, 0);
+            }
+        }
+
+
+        /* HERO BUTTON */
+
+        .hero-btn {
+            padding: 12px 16px;
+
+            border-radius: 9px;
+
+            border: 1px solid #5e5951;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 9px;
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .hero-btn:hover {
+            background: white;
+            color: #171715;
+        }
+
+
+        /* RADAR */
+
+        .radar {
+            position: relative;
+
+            width: 270px;
+            height: 270px;
+
+            display: grid;
+            place-items: center;
+        }
+
+        .radar-ring {
+            position: absolute;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(201, 167, 106, .22);
+        }
+
+        .ring-one {
+            width: 95px;
+            height: 95px;
+        }
+
+        .ring-two {
+            width: 170px;
+            height: 170px;
+        }
+
+        .ring-three {
+            width: 255px;
+            height: 255px;
+        }
+
+        .radar-core {
+            position: relative;
+            z-index: 5;
+
+            width: 72px;
+            height: 72px;
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+            align-content: center;
+
+            background: #c9a76a;
+
+            color: #171715;
+
+            box-shadow:
+                0 0 50px rgba(201, 167, 106, .22);
+        }
+
+        .radar-core strong {
+            font-size: 18px;
+        }
+
+        .radar-core small {
+            margin-top: 3px;
+
+            font-size: 6px;
+            font-weight: 900;
+
+            letter-spacing: .15em;
+        }
+
+
+        /* ==============================
+           STATS
+        ============================== */
+
+        .stats {
+            margin-top: 13px;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 12px;
+        }
+
+        .stat-card {
+            padding: 19px;
+
+            background: #fffdf9;
+
+            border: 1px solid #ded8cd;
+
+            border-radius: 15px;
+
+            transition: .25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+
+            box-shadow: 0 15px 35px rgba(40, 36, 29, .08);
+        }
+
+        .stat-card label {
+            font-size: 7px;
+            font-weight: 800;
+
+            letter-spacing: .13em;
+
+            color: #817d75;
+        }
+
+        .stat-card strong {
+            display: block;
+
+            margin: 8px 0 4px;
+
+            font-family: "Manrope", sans-serif;
+
+            font-size: 24px;
+        }
+
+        .stat-card small {
+            color: #817d75;
+
+            font-size: 8px;
+        }
+
+
+        /* ==============================
+           SECTION
+        ============================== */
+
+        .section {
+            margin-top: 32px;
+        }
+
+        .section-title {
+            margin: 5px 0 14px;
+
+            font-family: "Manrope", sans-serif;
+
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+
+        /* ==============================
+           QUICK CARDS
+        ============================== */
+
+        .quick-grid {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 12px;
+        }
+
+        .quick-card {
+            position: relative;
+
+            min-height: 175px;
+
+            padding: 19px;
+
+            background: #fffdf9;
+
+            border: 1px solid #ded8cd;
+
+            border-radius: 16px;
+
+            transition: .25s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-5px);
+
+            border-color: #c9a76a;
+
+            box-shadow:
+                0 18px 40px rgba(35, 31, 24, .09);
+        }
+
+        .quick-icon {
+            width: 40px;
+            height: 40px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 11px;
+
+            background: #eee9df;
+
+            font-size: 17px;
+        }
+
+        .quick-card h3 {
+            margin-top: 17px;
+
+            font-family: "Manrope", sans-serif;
+
+            font-size: 14px;
+        }
+
+        .quick-card p {
+            margin-top: 6px;
+
+            color: #817d75;
+
+            font-size: 8px;
+            line-height: 1.7;
+        }
+
+        .quick-arrow {
+            position: absolute;
+
+            right: 17px;
+            bottom: 17px;
+
+            font-size: 16px;
+
+            color: #817d75;
+        }
+
+
+        /* ==============================
+           BOTTOM CARDS
+        ============================== */
+
+        .bottom-grid {
+            display: grid;
+
+            grid-template-columns: 1.4fr 1fr;
+
+            gap: 12px;
+
+            margin-top: 12px;
+        }
+
+        .info-card {
+            padding: 20px;
+
+            background: #fffdf9;
+
+            border: 1px solid #ded8cd;
+
+            border-radius: 16px;
+        }
+
+        .info-card h3 {
+            margin: 7px 0;
+
+            font-family: "Manrope", sans-serif;
+
+            font-size: 18px;
+        }
+
+        .info-card p {
+            color: #817d75;
+
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        .location-row {
+            margin-top: 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 10px;
+        }
+
+        .location-text {
+            font-weight: 700;
+
+            font-size: 11px;
+        }
+
+        .location-status {
+            margin-top: 4px;
+
+            color: #817d75;
+
+            font-size: 8px;
+        }
+
+        .detect-btn {
+            border: none;
+
+            background: #171715;
+            color: white;
+
+            padding: 10px 13px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            padding: 30px 0 10px;
+
+            text-align: center;
+
+            color: #817d75;
+
+            font-size: 8px;
+        }
+
+
+        /* ==============================
+           SOS MODAL
+        ============================== */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 5000;
+
+            display: grid;
+            place-items: center;
+
+            padding: 20px;
+
+            background: rgba(0, 0, 0, .72);
+
+            backdrop-filter: blur(8px);
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: .2s;
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            width: min(430px, 100%);
+
+            padding: 30px;
+
+            text-align: center;
+
+            background: #fffdf9;
+
+            border-radius: 22px;
+
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .3);
+        }
+
+        .modal-icon {
+            width: 70px;
+            height: 70px;
+
+            margin: auto;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 50%;
+
+            background: #c9343d;
+
+            color: white;
+
+            font-weight: 900;
+
+            box-shadow: 0 12px 35px rgba(201, 52, 61, .3);
+        }
+
+        .modal-box h2 {
+            margin-top: 14px;
+
+            font-family: "Manrope", sans-serif;
+
+            font-size: 23px;
+        }
+
+        .modal-box p {
+            margin-top: 8px;
+
+            color: #817d75;
+
+            font-size: 9px;
+
+            line-height: 1.7;
+        }
+
+        .countdown {
+            margin: 17px 0;
+
+            font-family: "Manrope", sans-serif;
+
+            font-size: 40px;
+            font-weight: 800;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+
+            gap: 8px;
+        }
+
+        .modal-btn {
+            padding: 11px 16px;
+
+            border-radius: 9px;
+
+            border: none;
+
+            cursor: pointer;
+
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .cancel-btn {
+            background: #eee9df;
+        }
+
+        .confirm-btn {
+            background: #c9343d;
+            color: white;
+        }
+
+
+        /* ==============================
+           TOAST
+        ============================== */
+
+        .toast {
+            position: fixed;
+
+            right: 20px;
+            bottom: 20px;
+
+            z-index: 6000;
+
+            padding: 12px 16px;
+
+            border-radius: 10px;
+
+            background: #171715;
+            color: white;
+
+            font-size: 9px;
+
+            opacity: 0;
+
+            transform: translateY(15px);
+
+            pointer-events: none;
+
+            transition: .25s;
+        }
+
+        .toast.show {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+
+        @media (max-width: 1100px) {
+
+            .quick-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .radar {
+                transform: scale(.8);
+            }
+
+        }
+
+
+        @media (max-width: 850px) {
+
+            .sidebar {
+                width: 72px;
+
+                padding: 18px 9px;
+            }
+
+            .brand {
+                justify-content: center;
+            }
+
+            .brand-text,
+            .user-info,
+            .navigation .nav-text,
+            .sidebar-btn span {
+                display: none;
+            }
+
+            .user-box {
+                justify-content: center;
+            }
+
+            .navigation a {
+                justify-content: center;
+            }
+
+            .main {
+                margin-left: 72px;
+
+                padding: 22px;
+            }
+
+            .hero {
+                padding: 35px;
+            }
+
+            .radar {
+                display: none;
+            }
+
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .main {
+                padding: 15px;
+            }
+
+            .topbar {
+                margin-bottom: 18px;
+            }
+
+            .topbar h1 {
+                font-size: 25px;
+            }
+
+            .system-status {
+                display: none;
+            }
+
+            .hero {
+                min-height: 430px;
+
+                padding: 28px;
+
+                border-radius: 20px;
+            }
+
+            .hero h2 {
+                font-size: 39px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .location-row {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .modal-box {
+                padding: 24px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+    <!-- BRAND -->
+    <a href="index.html" class="brand">
+
+        <div class="brand-logo">
+            ✦
+        </div>
+
+        <div class="brand-text">
+
+            <div class="brand-title">
+                CAMPUS SOS
+            </div>
+
+            <div class="brand-subtitle">
+                SAFETY COMMAND CENTER
+            </div>
+
+        </div>
+
+    </a>
+
+
+    <!-- USER -->
+    <div class="user-box">
+
+        <div class="avatar">
+            S
+        </div>
+
+        <div class="user-info">
+
+            <strong>Sameer</strong>
+
+            <span>
+                BCA · Section D
+            </span>
+
+        </div>
+
+        <div class="online-dot"></div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+    <nav class="navigation">
+
+        <a href="index.html" class="active">
+
+            <span class="nav-icon">⌂</span>
+
+            <span class="nav-text">
+                Overview
+            </span>
+
+        </a>
+
+
+        <a href="emergency.html">
+
+            <span class="nav-icon">◉</span>
+
+            <span class="nav-text">
+                Emergency Hub
+            </span>
+
+        </a>
+
+
+        <a href="map.html">
+
+            <span class="nav-icon">⌖</span>
+
+            <span class="nav-text">
+                Campus Map
+            </span>
+
+        </a>
+
+
+        <a href="report.html">
+
+            <span class="nav-icon">▱</span>
+
+            <span class="nav-text">
+                Incident Report
+            </span>
+
+        </a>
+
+
+        <a href="contacts.html">
+
+            <span class="nav-icon">☎</span>
+
+            <span class="nav-text">
+                Safety Contacts
+            </span>
+
+        </a>
+
+
+        <a href="guide.html">
+
+            <span class="nav-icon">✚</span>
+
+            <span class="nav-text">
+                Safety Guide
+            </span>
+
+        </a>
+
+
+        <a href="profile.html">
+
+            <span class="nav-icon">◎</span>
+
+            <span class="nav-text">
+                Profile & Settings
+            </span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- SIDEBAR BOTTOM -->
+    <div class="sidebar-bottom">
+
+        <button
+            class="sidebar-btn sidebar-sos"
+            onclick="openSOS()">
+
+            🆘
+            <span>
+                Emergency SOS
+            </span>
+
+        </button>
+
+
+        <button
+            class="sidebar-btn"
+            onclick="toggleTheme()">
+
+            ◐
+            <span>
+                Appearance
+            </span>
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div>
+
+            <span class="eyebrow">
+                CAMPUS / SAFETY INTELLIGENCE
+            </span>
+
+            <h1>
+                Overview
+            </h1>
+
+        </div>
+
+
+        <div class="system-status">
+            ● All systems ready
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="premium-label">
+
+                SMART CAMPUS SAFETY
+
+                <span>
+                    PRO
+                </span>
+
+            </div>
+
+
+            <h2>
+
+                Help should feel
+                <br>
+
+                <span>
+                    one tap away.
+                </span>
+
+            </h2>
+
+
+            <p class="hero-description">
+
+                A premium emergency assistance portal designed
+                for students to quickly access SOS support,
+                campus safety services, emergency contacts,
+                incident reporting and safety guidance.
+
+            </p>
+
+
+            <div class="hero-actions">
+
+
+                <!-- MAIN SOS -->
+                <button
+                    class="sos-button"
+                    onclick="openSOS()">
+
+                    ✦
+                    <br>
+
+                    SOS
+
+                </button>
+
+
+                <!-- EMERGENCY HUB -->
+                <a
+                    href="emergency.html"
+                    class="hero-btn">
+
+                    Open Emergency Hub →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RADAR DESIGN -->
+
+        <div class="radar">
+
+            <div class="radar-ring ring-three"></div>
+
+            <div class="radar-ring ring-two"></div>
+
+            <div class="radar-ring ring-one"></div>
+
+
+            <div class="radar-core">
+
+                <strong>
+                    ✦
+                </strong>
+
+                <small>
+                    SOS
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         STATISTICS
+    ====================================================== -->
+
+    <section class="stats">
+
+
+        <div class="stat-card">
+
+            <label>
+                RESPONSE WINDOW
+            </label>
+
+            <strong>
+                05 sec
+            </strong>
+
+            <small>
+                Confirmation timer
+            </small>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <label>
+                SAFETY POINTS
+            </label>
+
+            <strong>
+                08
+            </strong>
+
+            <small>
+                Campus locations
+            </small>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <label>
+                CONTACTS
+            </label>
+
+            <strong>
+                04
+            </strong>
+
+            <small>
+                Quick access
+            </small>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <label>
+                DATA MODE
+            </label>
+
+            <strong>
+                LOCAL
+            </strong>
+
+            <small>
+                Demo-first privacy
+            </small>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         QUICK ACCESS
+    ====================================================== -->
+
+    <section class="section">
+
+        <span class="eyebrow">
+            QUICK ACCESS
+        </span>
+
+        <h2 class="section-title">
+            Safety toolkit
+        </h2>
+
+
+        <div class="quick-grid">
+
+
+            <!-- MEDICAL -->
+
+            <a
+                href="emergency.html"
+                class="quick-card">
+
+                <div class="quick-icon">
+                    ✚
+                </div>
+
+                <h3>
+                    Medical
+                </h3>
+
+                <p>
+                    Access medical emergency
+                    assistance and first-aid guidance.
+                </p>
+
+                <span class="quick-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+            <!-- FIRE -->
+
+            <a
+                href="guide.html#fire"
+                class="quick-card">
+
+                <div class="quick-icon">
+                    ♨
+                </div>
+
+                <h3>
+                    Fire & Evacuation
+                </h3>
+
+                <p>
+                    View evacuation procedures
+                    and emergency exit guidance.
+                </p>
+
+                <span class="quick-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+            <!-- SECURITY -->
+
+            <a
+                href="contacts.html"
+                class="quick-card">
+
+                <div class="quick-icon">
+                    ◉
+                </div>
+
+                <h3>
+                    Campus Security
+                </h3>
+
+                <p>
+                    Quickly access verified
+                    campus safety contacts.
+                </p>
+
+                <span class="quick-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+            <!-- REPORT -->
+
+            <a
+                href="report.html"
+                class="quick-card">
+
+                <div class="quick-icon">
+                    ⚑
+                </div>
+
+                <h3>
+                    Report Incident
+                </h3>
+
+                <p>
+                    Submit a structured campus
+                    safety incident report.
+                </p>
+
+                <span class="quick-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         BOTTOM INFORMATION
+    ====================================================== -->
+
+    <section class="bottom-grid">
+
+
+        <!-- LOCATION -->
+
+        <div class="info-card">
+
+            <span class="eyebrow">
+                YOUR LOCATION
+            </span>
+
+
+            <h3 id="locationText">
+                Location not detected
+            </h3>
+
+
+            <p id="locationStatus">
+                Browser location remains on this device
+                in this academic demo.
+            </p>
+
+
+            <div class="location-row">
+
+                <div>
+
+                    <div
+                        class="location-text"
+                        id="coordinates">
+
+                        Campus location unavailable
+
+                    </div>
+
+                    <div
+                        class="location-status">
+
+                        Location permission required
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="detect-btn"
+                    onclick="detectLocation()">
+
+                    Detect Location
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SYSTEM STATUS -->
+
+        <div class="info-card">
+
+            <span class="eyebrow">
+                CAMPUS NOTICE
+            </span>
+
+            <h3>
+                Safety systems check ✓
+            </h3>
+
+            <p>
+                All prototype response workflows are
+                ready for academic demonstration.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        CAMPUS SOS · Premium Academic Project · 2026
+
+    </footer>
+
+</main>
+
+
+
+<!-- =========================================================
+     SOS CONFIRMATION MODAL
+========================================================= -->
+
+<div
+    class="modal"
+    id="sosModal">
+
+
+    <div class="modal-box">
+
+
+        <div class="modal-icon">
+
+            SOS
+
+        </div>
+
+
+        <span class="eyebrow">
+
+            EMERGENCY CONFIRMATION
+
+        </span>
+
+
+        <h2>
+
+            Are you in immediate danger?
+
+        </h2>
+
+
+        <p>
+
+            Please confirm before activating the
+            emergency workflow.
+
+            <br>
+
+            <strong>
+                SOS will NOT activate automatically.
+            </strong>
+
+        </p>
+
+
+        <div
+            class="countdown"
+            id="countdown">
+
+            05
+
+        </div>
+
+
+        <div class="modal-buttons">
+
+            <button
+                class="modal-btn cancel-btn"
+                onclick="closeSOS()">
+
+                Cancel
+
+            </button>
+
+
+            <button
+                class="modal-btn confirm-btn"
+                onclick="confirmSOS()">
+
+                Confirm SOS
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast">
+
+    SOS cancelled
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+    /* =====================================
+       VARIABLES
+    ===================================== */
+
+    let countdownTimer = null;
+
+    let countdownValue = 5;
+
+    let audioContext = null;
+
+
+
+    /* =====================================
+       TOAST
+    ===================================== */
+
+    function showToast(message) {
+
+        const toast =
+            document.getElementById("toast");
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 2500);
+
+    }
+
+
+
+    /* =====================================
+       SOS SOUND
+    ===================================== */
+
+    function playSOSSound() {
+
+        try {
+
+            audioContext =
+                audioContext ||
+                new (
+                    window.AudioContext ||
+                    window.webkitAudioContext
+                )();
+
+
+            const oscillator =
+                audioContext.createOscillator();
+
+            const gain =
+                audioContext.createGain();
+
+
+            const currentTime =
+                audioContext.currentTime;
+
+
+            oscillator.type = "sine";
+
+            oscillator.frequency.setValueAtTime(
+                700,
+                currentTime
+            );
+
+            oscillator.frequency.exponentialRampToValueAtTime(
+                1100,
+                currentTime + 0.18
+            );
+
+
+            gain.gain.setValueAtTime(
+                0.0001,
+                currentTime
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.15,
+                currentTime + 0.03
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                currentTime + 0.35
+            );
+
+
+            oscillator.connect(gain);
+
+            gain.connect(audioContext.destination);
+
+
+            oscillator.start();
+
+            oscillator.stop(
+                currentTime + 0.35
+            );
+
+        }
+
+        catch (error) {
+
+            console.log(
+                "Audio unavailable"
+            );
+
+        }
+
+    }
+
+
+
+    /* =====================================
+       OPEN SOS
+    ===================================== */
+
+    function openSOS() {
+
+        const modal =
+            document.getElementById("sosModal");
+
+
+        modal.classList.add("show");
+
+
+        countdownValue = 5;
+
+
+        document.getElementById(
+            "countdown"
+        ).textContent = "05";
+
+
+        playSOSSound();
+
+
+        clearInterval(countdownTimer);
+
+
+        countdownTimer =
+            setInterval(() => {
+
+
+                /*
+                    IMPORTANT:
+
+                    Countdown is ONLY a
+                    confirmation timer.
+
+                    It does NOT activate SOS.
+                */
+
+
+                if (countdownValue > 1) {
+
+                    countdownValue--;
+
+                    document.getElementById(
+                        "countdown"
+                    ).textContent =
+                        String(countdownValue)
+                        .padStart(2, "0");
+
+                }
+
+                else {
+
+                    clearInterval(
+                        countdownTimer
+                    );
+
+
+                    document.getElementById(
+                        "countdown"
+                    ).textContent =
+                        "READY";
+
+                }
+
+            }, 1000);
+
+    }
+
+
+
+    /* =====================================
+       CLOSE SOS
+    ===================================== */
+
+    function closeSOS() {
+
+        clearInterval(
+            countdownTimer
+        );
+
+
+        document
+            .getElementById("sosModal")
+            .classList.remove("show");
+
+
+        showToast(
+            "SOS cancelled"
+        );
+
+    }
+
+
+
+    /* =====================================
+       CONFIRM SOS
+    ===================================== */
+
+    function confirmSOS() {
+
+        clearInterval(
+            countdownTimer
+        );
+
+
+        /*
+            Save SOS status locally.
+        */
+
+        localStorage.setItem(
+            "sosActive",
+            "true"
+        );
+
+
+        playSOSSound();
+
+
+        document
+            .getElementById("sosModal")
+            .classList.remove("show");
+
+
+        showToast(
+            "SOS activated"
+        );
+
+
+        /*
+            Redirect to Emergency Hub
+        */
+
+        setTimeout(() => {
+
+            window.location.href =
+                "emergency.html?active=1";
+
+        }, 500);
+
+    }
+
+
+
+    /* =====================================
+       LOCATION
+    ===================================== */
+
+    function detectLocation() {
+
+        const locationText =
+            document.getElementById(
+                "locationText"
+            );
+
+        const locationStatus =
+            document.getElementById(
+                "locationStatus"
+            );
+
+        const coordinates =
+            document.getElementById(
+                "coordinates"
+            );
+
+
+        if (!navigator.geolocation) {
+
+            locationText.textContent =
+                "Location unavailable";
+
+            locationStatus.textContent =
+                "Geolocation is not supported.";
+
+            return;
+
+        }
+
+
+        locationText.textContent =
+            "Detecting location...";
+
+
+        locationStatus.textContent =
+            "Please allow browser location permission.";
+
+
+        navigator.geolocation.getCurrentPosition(
+
+            function(position) {
+
+                const latitude =
+                    position.coords.latitude
+                    .toFixed(5);
+
+                const longitude =
+                    position.coords.longitude
+                    .toFixed(5);
+
+
+                locationText.textContent =
+                    "Location detected ✓";
+
+
+                locationStatus.textContent =
+                    "Your browser provided the current coordinates.";
+
+
+                coordinates.textContent =
+                    `${latitude}° , ${longitude}°`;
+
+
+                showToast(
+                    "Location detected successfully"
+                );
+
+            },
+
+
+            function() {
+
+                locationText.textContent =
+                    "Location not detected";
+
+
+                locationStatus.textContent =
+                    "Permission denied or location unavailable.";
+
+
+                showToast(
+                    "Location permission required"
+                );
+
+            },
+
+
+            {
+                enableHighAccuracy: true,
+
+                timeout: 10000,
+
+                maximumAge: 0
+            }
+
+        );
+
+    }
+
+
+
+    /* =====================================
+       DARK / LIGHT THEME
+    ===================================== */
+
+    function toggleTheme() {
+
+        showToast(
+            "Theme control is available in Profile & Settings"
+        );
+
+        setTimeout(() => {
+
+            window.location.href =
+                "profile.html";
+
+        }, 600);
+
+    }
+
+
+
+    /* =====================================
+       CLOSE MODAL BY BACKGROUND CLICK
+    ===================================== */
+
+    document
+        .getElementById("sosModal")
+        .addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    event.target === this
+                ) {
+
+                    closeSOS();
+
+                }
+
+            }
+        );
+
+
+</script>
+
+</body>
+</html>

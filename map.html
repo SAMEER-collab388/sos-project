@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Campus Map | Campus SOS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+
+<style>
+
+/* ================= RESET ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Inter",sans-serif;
+    background:#f4f1eb;
+    color:#171715;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    font-family:inherit;
+}
+
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+
+    width:245px;
+
+    padding:24px 16px;
+
+    background:#151514;
+    color:#a8a49b;
+
+    border-right:1px solid #292824;
+
+    display:flex;
+    flex-direction:column;
+
+    z-index:1000;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:5px 8px 24px;
+}
+
+.brand-logo{
+    width:42px;
+    height:42px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:12px;
+
+    background:#c9a76a;
+    color:#151514;
+
+    font-size:20px;
+    font-weight:900;
+}
+
+.brand-title{
+    color:#fff;
+
+    font-size:13px;
+    font-weight:800;
+
+    letter-spacing:.08em;
+}
+
+.brand-subtitle{
+    margin-top:4px;
+
+    color:#77736c;
+
+    font-size:7px;
+    font-weight:700;
+
+    letter-spacing:.16em;
+}
+
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:11px;
+
+    background:#201f1c;
+
+    border:1px solid #34312c;
+
+    border-radius:14px;
+}
+
+.avatar{
+    width:37px;
+    height:37px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:#c9a76a;
+    color:#151514;
+
+    font-weight:900;
+}
+
+.user-info strong{
+    display:block;
+
+    color:#fff;
+
+    font-size:11px;
+}
+
+.user-info span{
+    display:block;
+
+    margin-top:3px;
+
+    color:#77736c;
+
+    font-size:8px;
+}
+
+.online-dot{
+    width:7px;
+    height:7px;
+
+    margin-left:auto;
+
+    border-radius:50%;
+
+    background:#5fc485;
+
+    box-shadow:0 0 10px #5fc485;
+}
+
+.navigation{
+    margin-top:20px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:4px;
+}
+
+.navigation a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    color:#918d85;
+
+    font-size:10px;
+    font-weight:600;
+
+    transition:.25s;
+}
+
+.navigation a:hover,
+.navigation a.active{
+    background:#292723;
+    color:#fff;
+}
+
+.nav-icon{
+    width:20px;
+
+    text-align:center;
+
+    font-size:15px;
+}
+
+.sidebar-bottom{
+    margin-top:auto;
+
+    display:grid;
+    gap:8px;
+}
+
+.sidebar-btn{
+    padding:11px;
+
+    border-radius:10px;
+
+    border:1px solid #3a3731;
+
+    background:transparent;
+
+    color:#aaa59c;
+
+    cursor:pointer;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+.sidebar-sos{
+    background:#3a2021;
+
+    border-color:#673235;
+
+    color:#ffd7d9;
+}
+
+
+/* ================= MAIN ================= */
+
+.main{
+    margin-left:245px;
+
+    padding:30px 40px;
+
+    max-width:1550px;
+}
+
+.topbar{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:22px;
+}
+
+.eyebrow{
+    font-size:8px;
+
+    font-weight:800;
+
+    letter-spacing:.17em;
+
+    color:#817d75;
+}
+
+.topbar h1{
+    margin-top:5px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:30px;
+
+    font-weight:800;
+}
+
+.status{
+    padding:9px 13px;
+
+    border-radius:20px;
+
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+
+    color:#4d9569;
+
+    font-size:9px;
+
+    font-weight:700;
+}
+
+
+/* ================= MAP LAYOUT ================= */
+
+.map-grid{
+    display:grid;
+
+    grid-template-columns:
+        minmax(0,1.65fr)
+        minmax(280px,.65fr);
+
+    gap:18px;
+}
+
+
+/* ================= MAP CARD ================= */
+
+.map-card{
+    overflow:hidden;
+
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+
+    border-radius:21px;
+
+    box-shadow:
+        0 15px 40px rgba(35,31,24,.05);
+}
+
+.map-header{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    padding:19px 20px;
+
+    border-bottom:1px solid #eee9df;
+}
+
+.map-title{
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+.map-icon{
+    width:39px;
+    height:39px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:11px;
+
+    background:#eee9df;
+
+    font-size:17px;
+}
+
+.map-title h2{
+    font-family:"Manrope",sans-serif;
+
+    font-size:15px;
+}
+
+.map-title p{
+    margin-top:3px;
+
+    color:#817d75;
+
+    font-size:7px;
+}
+
+.map-controls{
+    display:flex;
+
+    gap:7px;
+}
+
+.map-control{
+    padding:9px 11px;
+
+    border:1px solid #ded8cd;
+
+    border-radius:8px;
+
+    background:#fff;
+
+    color:#4d4941;
+
+    cursor:pointer;
+
+    font-size:7px;
+
+    font-weight:800;
+
+    transition:.2s;
+}
+
+.map-control:hover{
+    background:#171715;
+
+    color:#fff;
+}
+
+
+/* ================= GOOGLE MAP ================= */
+
+.map-wrapper{
+    position:relative;
+
+    height:530px;
+
+    background:#ddd;
+}
+
+.map-wrapper iframe{
+    width:100%;
+    height:100%;
+
+    border:0;
+
+    display:block;
+}
+
+
+/* ================= MAP OVERLAY ================= */
+
+.map-badge{
+    position:absolute;
+
+    left:15px;
+    bottom:15px;
+
+    padding:9px 12px;
+
+    border-radius:9px;
+
+    background:rgba(255,253,249,.94);
+
+    border:1px solid #ded8cd;
+
+    box-shadow:0 5px 18px rgba(0,0,0,.1);
+
+    font-size:7px;
+
+    font-weight:800;
+
+    backdrop-filter:blur(5px);
+}
+
+
+/* ================= RIGHT COLUMN ================= */
+
+.side-column{
+    display:grid;
+
+    gap:14px;
+}
+
+.card{
+    padding:21px;
+
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+
+    border-radius:17px;
+
+    box-shadow:
+        0 10px 30px rgba(35,31,24,.04);
+}
+
+.card .eyebrow{
+    display:block;
+}
+
+.card h3{
+    margin-top:6px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:16px;
+}
+
+.card-description{
+    margin-top:7px;
+
+    color:#817d75;
+
+    font-size:8px;
+
+    line-height:1.65;
+}
+
+
+/* ================= LOCATION ================= */
+
+.location-box{
+    margin-top:15px;
+
+    padding:13px;
+
+    border-radius:11px;
+
+    background:#f5f1e8;
+
+    border:1px solid #e4ddcf;
+}
+
+.location-box strong{
+    display:block;
+
+    font-size:8px;
+
+    line-height:1.5;
+}
+
+.location-box span{
+    display:block;
+
+    margin-top:5px;
+
+    color:#817d75;
+
+    font-size:7px;
+
+    line-height:1.5;
+}
+
+
+/* ================= BUTTONS ================= */
+
+.action-buttons{
+    margin-top:13px;
+
+    display:grid;
+
+    gap:8px;
+}
+
+.action-btn{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:7px;
+
+    padding:11px;
+
+    border-radius:9px;
+
+    border:1px solid #ded8cd;
+
+    background:#fff;
+
+    color:#27251f;
+
+    cursor:pointer;
+
+    font-size:8px;
+
+    font-weight:800;
+
+    transition:.25s;
+}
+
+.action-btn:hover{
+    transform:translateY(-1px);
+}
+
+.primary-btn{
+    background:#171715;
+
+    color:#fff;
+
+    border-color:#171715;
+}
+
+.primary-btn:hover{
+    background:#c9a76a;
+
+    color:#171715;
+}
+
+.gold-btn{
+    background:#c9a76a;
+
+    color:#171715;
+
+    border-color:#c9a76a;
+}
+
+
+/* ================= POINTS ================= */
+
+.points{
+    margin-top:15px;
+
+    display:grid;
+
+    gap:8px;
+}
+
+.point{
+    display:flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    padding:8px;
+
+    border-radius:8px;
+
+    background:#faf8f3;
+}
+
+.point-icon{
+    width:27px;
+    height:27px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:7px;
+
+    background:#eee9df;
+
+    font-size:11px;
+}
+
+.point span{
+    font-size:7px;
+
+    font-weight:700;
+}
+
+
+/* ================= TOUR CARD ================= */
+
+.tour-card{
+    background:#171715;
+
+    border-color:#171715;
+
+    color:#fff;
+}
+
+.tour-card .eyebrow{
+    color:#c9a76a;
+}
+
+.tour-card p{
+    color:#aaa59d;
+}
+
+.tour-button{
+    width:100%;
+
+    margin-top:15px;
+
+    padding:12px;
+
+    border:0;
+
+    border-radius:9px;
+
+    background:#c9a76a;
+
+    color:#171715;
+
+    cursor:pointer;
+
+    font-size:8px;
+
+    font-weight:900;
+
+    transition:.25s;
+}
+
+.tour-button:hover{
+    background:#fff;
+
+    transform:translateY(-1px);
+}
+
+
+/* ================= BOTTOM INFO ================= */
+
+.bottom-info{
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr 1fr;
+
+    gap:13px;
+
+    margin-top:18px;
+}
+
+.info-box{
+    padding:17px;
+
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+
+    border-radius:15px;
+}
+
+.info-box-icon{
+    font-size:17px;
+}
+
+.info-box strong{
+    display:block;
+
+    margin-top:8px;
+
+    font-size:9px;
+}
+
+.info-box span{
+    display:block;
+
+    margin-top:4px;
+
+    color:#817d75;
+
+    font-size:7px;
+
+    line-height:1.5;
+}
+
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    z-index:5000;
+
+    padding:12px 16px;
+
+    border-radius:10px;
+
+    background:#171715;
+
+    color:#fff;
+
+    font-size:8px;
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+    pointer-events:none;
+
+    transition:.25s;
+}
+
+.toast.show{
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1050px){
+
+    .map-grid{
+        grid-template-columns:1fr;
+    }
+
+    .bottom-info{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+@media(max-width:850px){
+
+    .sidebar{
+        width:72px;
+
+        padding:18px 9px;
+    }
+
+    .brand{
+        justify-content:center;
+    }
+
+    .brand-text,
+    .user-info,
+    .navigation .nav-text,
+    .sidebar-btn span{
+        display:none;
+    }
+
+    .user-box{
+        justify-content:center;
+    }
+
+    .navigation a{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:72px;
+
+        padding:22px;
+    }
+
+}
+
+@media(max-width:650px){
+
+    .main{
+        padding:15px;
+    }
+
+    .topbar h1{
+        font-size:24px;
+    }
+
+    .status{
+        display:none;
+    }
+
+    .map-header{
+        align-items:flex-start;
+
+        flex-direction:column;
+    }
+
+    .map-controls{
+        width:100%;
+    }
+
+    .map-control{
+        flex:1;
+    }
+
+    .map-wrapper{
+        height:430px;
+    }
+
+    .bottom-info{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+<a href="index.html" class="brand">
+
+<div class="brand-logo">
+✦
+</div>
+
+<div>
+
+<div class="brand-title">
+CAMPUS SOS
+</div>
+
+<div class="brand-subtitle">
+SAFETY COMMAND CENTER
+</div>
+
+</div>
+
+</a>
+
+
+<div class="user-box">
+
+<div class="avatar">
+S
+</div>
+
+<div class="user-info">
+
+<strong>
+Sameer
+</strong>
+
+<span>
+BCA · Section D
+</span>
+
+</div>
+
+<div class="online-dot"></div>
+
+</div>
+
+
+<nav class="navigation">
+
+<a href="index.html">
+<span class="nav-icon">⌂</span>
+<span class="nav-text">Overview</span>
+</a>
+
+<a href="emergency.html">
+<span class="nav-icon">◉</span>
+<span class="nav-text">Emergency Hub</span>
+</a>
+
+<a href="map.html" class="active">
+<span class="nav-icon">⌖</span>
+<span class="nav-text">Campus Map</span>
+</a>
+
+<a href="report.html">
+<span class="nav-icon">▱</span>
+<span class="nav-text">Incident Report</span>
+</a>
+
+<a href="contacts.html">
+<span class="nav-icon">☎</span>
+<span class="nav-text">Safety Contacts</span>
+</a>
+
+<a href="guide.html">
+<span class="nav-icon">✚</span>
+<span class="nav-text">Safety Guide</span>
+</a>
+
+<a href="profile.html">
+<span class="nav-icon">◎</span>
+<span class="nav-text">Profile & Settings</span>
+</a>
+
+</nav>
+
+
+<div class="sidebar-bottom">
+
+<button
+class="sidebar-btn sidebar-sos"
+onclick="goEmergency()">
+
+🆘
+
+<span>
+Emergency SOS
+</span>
+
+</button>
+
+<button
+class="sidebar-btn"
+onclick="goProfile()">
+
+◐
+
+<span>
+Settings
+</span>
+
+</button>
+
+</div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+<header class="topbar">
+
+<div>
+
+<span class="eyebrow">
+CAMPUS / LIVE LOCATION
+</span>
+
+<h1>
+Campus Map
+</h1>
+
+</div>
+
+
+<div class="status">
+● Location services ready
+</div>
+
+</header>
+
+
+
+<div class="map-grid">
+
+
+<!-- =====================================================
+     MAP
+===================================================== -->
+
+<section class="map-card">
+
+
+<div class="map-header">
+
+<div class="map-title">
+
+<div class="map-icon">
+⌖
+</div>
+
+<div>
+
+<h2>
+COER University Campus
+</h2>
+
+<p>
+Interactive campus location
+</p>
+
+</div>
+
+</div>
+
+
+<div class="map-controls">
+
+<button
+class="map-control"
+onclick="openMap()">
+
+OPEN MAP
+
+</button>
+
+<button
+class="map-control"
+onclick="getDirections()">
+
+DIRECTIONS
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<div class="map-wrapper">
+
+<!--
+    Google Maps Embed
+    COER University
+-->
+
+<iframe
+
+src="https://www.google.com/maps?q=COER%20University%2C%207th%20KM%20Roorkee%20Haridwar%20Road%2C%20Vardhmanpuram%2C%20Roorkee%2C%20Uttarakhand%20247667&output=embed"
+
+loading="lazy"
+
+allowfullscreen
+
+referrerpolicy="no-referrer-when-downgrade">
+
+</iframe>
+
+
+<div class="map-badge">
+
+📍 COER UNIVERSITY · ROORKEE
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RIGHT COLUMN
+===================================================== -->
+
+<aside class="side-column">
+
+
+<!-- LOCATION CARD -->
+
+<section class="card">
+
+<span class="eyebrow">
+CAMPUS LOCATION
+</span>
+
+<h3>
+COER University
+</h3>
+
+<p class="card-description">
+Your campus location is available through
+the interactive map.
+</p>
+
+
+<div class="location-box">
+
+<strong>
+7th KM, Roorkee–Haridwar Road
+</strong>
+
+<span>
+Vardhmanpuram, Roorkee,
+District Haridwar, Uttarakhand
+247667
+</span>
+
+</div>
+
+
+<div class="action-buttons">
+
+<button
+class="action-btn primary-btn"
+onclick="openMap()">
+
+↗ Open in Google Maps
+
+</button>
+
+
+<button
+class="action-btn"
+onclick="getDirections()">
+
+⌖ Get Directions
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- IMPORTANT POINTS -->
+
+<section class="card">
+
+<span class="eyebrow">
+CAMPUS ACCESS
+</span>
+
+<h3>
+Useful Locations
+</h3>
+
+
+<div class="points">
+
+<div class="point">
+
+<div class="point-icon">
+🚪
+</div>
+
+<span>
+Main Campus Entrance
+</span>
+
+</div>
+
+
+<div class="point">
+
+<div class="point-icon">
+🏫
+</div>
+
+<span>
+Academic Facilities
+</span>
+
+</div>
+
+
+<div class="point">
+
+<div class="point-icon">
+📚
+</div>
+
+<span>
+Library & Learning Areas
+</span>
+
+</div>
+
+
+<div class="point">
+
+<div class="point-icon">
+🏥
+</div>
+
+<span>
+Medical / Health Support
+</span>
+
+</div>
+
+
+<div class="point">
+
+<div class="point-icon">
+🏠
+</div>
+
+<span>
+Hostel Facilities
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- VIRTUAL TOUR -->
+
+<section class="card tour-card">
+
+<span class="eyebrow">
+EXPLORE CAMPUS
+</span>
+
+<h3>
+COER Virtual Tour
+</h3>
+
+<p class="card-description">
+
+Explore the campus through the
+official COER virtual tour.
+
+</p>
+
+
+<button
+class="tour-button"
+onclick="openVirtualTour()">
+
+🎥 OPEN VIRTUAL TOUR →
+
+</button>
+
+</section>
+
+
+</aside>
+
+</div>
+
+
+
+<!-- =====================================================
+     BOTTOM INFO
+===================================================== -->
+
+<div class="bottom-info">
+
+
+<div class="info-box">
+
+<div class="info-box-icon">
+📍
+</div>
+
+<strong>
+Campus Location
+</strong>
+
+<span>
+7th KM, Roorkee–Haridwar Road,
+Vardhmanpuram, Roorkee.
+</span>
+
+</div>
+
+
+<div class="info-box">
+
+<div class="info-box-icon">
+🧭
+</div>
+
+<strong>
+Navigation
+</strong>
+
+<span>
+Use Google Maps directions to
+reach the campus.
+</span>
+
+</div>
+
+
+<div class="info-box">
+
+<div class="info-box-icon">
+🆘
+</div>
+
+<strong>
+Emergency Assistance
+</strong>
+
+<span>
+Use Emergency SOS when immediate
+help is required.
+</span>
+
+</div>
+
+
+</div>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* ==========================================
+   COER LOCATION
+========================================== */
+
+const campusLocation =
+"COER University, 7th KM Roorkee Haridwar Road, Vardhmanpuram, Roorkee, Uttarakhand 247667";
+
+
+/* ==========================================
+   OPEN GOOGLE MAPS
+========================================== */
+
+function openMap(){
+
+const url =
+"https://www.google.com/maps/search/?api=1&query="
++
+encodeURIComponent(campusLocation);
+
+window.open(
+url,
+"_blank"
+);
+
+}
+
+
+/* ==========================================
+   DIRECTIONS
+========================================== */
+
+function getDirections(){
+
+const url =
+"https://www.google.com/maps/dir/?api=1&destination="
++
+encodeURIComponent(campusLocation);
+
+window.open(
+url,
+"_blank"
+);
+
+}
+
+
+/* ==========================================
+   VIRTUAL TOUR
+========================================== */
+
+function openVirtualTour() {
+    window.open(
+        "https://coeruniversity.ac.in/why-us/virtual-tours",
+        "_blank"
+    );
+}
+
+
+/* ==========================================
+   EMERGENCY
+========================================== */
+
+function goEmergency(){
+
+window.location.href =
+"emergency.html";
+
+}
+
+
+/* ==========================================
+   PROFILE
+========================================== */
+
+function goProfile(){
+
+window.location.href =
+"profile.html";
+
+}
+
+
+/* ==========================================
+   TOAST
+========================================== */
+
+function showToast(message){
+
+const toast =
+document.getElementById("toast");
+
+toast.textContent =
+message;
+
+toast.classList.add("show");
+
+setTimeout(function(){
+
+toast.classList.remove("show");
+
+},2500);
+
+}
+
+</script>
+
+
+</body>
+</html>

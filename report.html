@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Incident Report | Campus SOS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Inter",sans-serif;
+    background:#f4f1eb;
+    color:#171715;
+    min-height:100vh;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button,
+input,
+select,
+textarea{
+    font-family:inherit;
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+
+    width:245px;
+
+    padding:24px 16px;
+
+    background:#151514;
+    color:#a8a49b;
+
+    border-right:1px solid #292824;
+
+    display:flex;
+    flex-direction:column;
+
+    z-index:1000;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:5px 8px 24px;
+}
+
+.brand-logo{
+    width:42px;
+    height:42px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:12px;
+
+    background:#c9a76a;
+    color:#151514;
+
+    font-size:20px;
+    font-weight:900;
+}
+
+.brand-title{
+    color:#fff;
+
+    font-size:13px;
+    font-weight:800;
+
+    letter-spacing:.08em;
+}
+
+.brand-subtitle{
+    margin-top:4px;
+
+    color:#77736c;
+
+    font-size:7px;
+    font-weight:700;
+
+    letter-spacing:.16em;
+}
+
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:11px;
+
+    background:#201f1c;
+
+    border:1px solid #34312c;
+
+    border-radius:14px;
+}
+
+.avatar{
+    width:37px;
+    height:37px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:#c9a76a;
+    color:#151514;
+
+    font-weight:900;
+}
+
+.user-info strong{
+    display:block;
+
+    color:#fff;
+
+    font-size:11px;
+}
+
+.user-info span{
+    display:block;
+
+    margin-top:3px;
+
+    color:#77736c;
+
+    font-size:8px;
+}
+
+.online-dot{
+    width:7px;
+    height:7px;
+
+    margin-left:auto;
+
+    border-radius:50%;
+
+    background:#5fc485;
+
+    box-shadow:0 0 10px #5fc485;
+}
+
+.navigation{
+    margin-top:20px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:4px;
+}
+
+.navigation a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    color:#918d85;
+
+    font-size:10px;
+    font-weight:600;
+
+    transition:.25s;
+}
+
+.navigation a:hover{
+    background:#292723;
+    color:#fff;
+}
+
+.navigation a.active{
+    background:#292723;
+    color:#fff;
+}
+
+.nav-icon{
+    width:20px;
+
+    text-align:center;
+
+    font-size:15px;
+}
+
+.sidebar-bottom{
+    margin-top:auto;
+
+    display:grid;
+    gap:8px;
+}
+
+.sidebar-btn{
+    padding:11px;
+
+    border-radius:10px;
+
+    border:1px solid #3a3731;
+
+    background:transparent;
+
+    color:#aaa59c;
+
+    cursor:pointer;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+.sidebar-sos{
+    background:#3a2021;
+
+    border-color:#673235;
+
+    color:#ffd7d9;
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main{
+    margin-left:245px;
+
+    padding:30px 40px;
+
+    max-width:1550px;
+}
+
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:25px;
+}
+
+.eyebrow{
+    font-size:8px;
+    font-weight:800;
+
+    letter-spacing:.17em;
+
+    color:#817d75;
+}
+
+.topbar h1{
+    margin-top:5px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:30px;
+    font-weight:800;
+}
+
+.status{
+    padding:9px 13px;
+
+    border-radius:20px;
+
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+
+    color:#4d9569;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+
+/* =====================================================
+   PAGE LAYOUT
+===================================================== */
+
+.page-grid{
+    display:grid;
+
+    grid-template-columns:
+        minmax(0,1.55fr)
+        minmax(280px,.75fr);
+
+    gap:18px;
+
+    align-items:start;
+}
+
+
+/* =====================================================
+   FORM CARD
+===================================================== */
+
+.form-card{
+    padding:28px;
+
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+
+    border-radius:21px;
+
+    box-shadow:
+        0 15px 40px rgba(35,31,24,.05);
+}
+
+.form-header{
+    display:flex;
+    align-items:center;
+    gap:13px;
+
+    padding-bottom:22px;
+
+    border-bottom:1px solid #eee9df;
+}
+
+.form-icon{
+    width:48px;
+    height:48px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:14px;
+
+    background:#eee9df;
+
+    font-size:20px;
+}
+
+.form-header h2{
+    font-family:"Manrope",sans-serif;
+
+    font-size:20px;
+}
+
+.form-header p{
+    margin-top:4px;
+
+    color:#817d75;
+
+    font-size:8px;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.form-section{
+    margin-top:24px;
+}
+
+.form-section-title{
+    margin-bottom:13px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:12px;
+}
+
+.form-row{
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:12px;
+
+    margin-top:12px;
+}
+
+.field{
+    display:flex;
+
+    flex-direction:column;
+
+    gap:7px;
+}
+
+.field label{
+    color:#4c4942;
+
+    font-size:8px;
+    font-weight:800;
+
+    letter-spacing:.04em;
+}
+
+.required{
+    color:#b8323a;
+}
+
+.field input,
+.field select,
+.field textarea{
+    width:100%;
+
+    padding:12px 13px;
+
+    border:1px solid #ded8cd;
+
+    border-radius:10px;
+
+    outline:none;
+
+    background:#fff;
+
+    color:#171715;
+
+    font-size:9px;
+
+    transition:.2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+    border-color:#c9a76a;
+
+    box-shadow:
+        0 0 0 3px rgba(201,167,106,.12);
+}
+
+.field textarea{
+    min-height:130px;
+
+    resize:vertical;
+
+    line-height:1.6;
+}
+
+.help-text{
+    color:#97928a;
+
+    font-size:7px;
+}
+
+
+/* =====================================================
+   PRIORITY
+===================================================== */
+
+.priority-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:9px;
+}
+
+.priority-option{
+    position:relative;
+}
+
+.priority-option input{
+    position:absolute;
+
+    opacity:0;
+
+    pointer-events:none;
+}
+
+.priority-option label{
+    display:block;
+
+    padding:13px 10px;
+
+    border:1px solid #ded8cd;
+
+    border-radius:10px;
+
+    background:#fff;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    text-align:center;
+}
+
+.priority-option label strong{
+    display:block;
+
+    font-size:9px;
+}
+
+.priority-option label span{
+    display:block;
+
+    margin-top:4px;
+
+    color:#817d75;
+
+    font-size:7px;
+}
+
+.priority-option input:checked + label{
+    border-color:#171715;
+
+    background:#171715;
+
+    color:#fff;
+}
+
+.priority-option input:checked + label span{
+    color:#aaa59d;
+}
+
+
+/* =====================================================
+   ANONYMOUS
+===================================================== */
+
+.anonymous-box{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    margin-top:18px;
+
+    padding:14px;
+
+    border:1px solid #ded8cd;
+
+    border-radius:12px;
+
+    background:#faf8f3;
+}
+
+.anonymous-text strong{
+    display:block;
+
+    font-size:9px;
+}
+
+.anonymous-text span{
+    display:block;
+
+    margin-top:4px;
+
+    color:#817d75;
+
+    font-size:7px;
+
+    line-height:1.5;
+}
+
+.switch{
+    position:relative;
+
+    width:40px;
+    height:22px;
+
+    flex-shrink:0;
+}
+
+.switch input{
+    opacity:0;
+
+    width:0;
+    height:0;
+}
+
+.slider{
+    position:absolute;
+
+    inset:0;
+
+    border-radius:20px;
+
+    background:#d6d1c7;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.slider::before{
+    content:"";
+
+    position:absolute;
+
+    width:16px;
+    height:16px;
+
+    left:3px;
+    top:3px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    transition:.25s;
+}
+
+.switch input:checked + .slider{
+    background:#171715;
+}
+
+.switch input:checked + .slider::before{
+    transform:translateX(18px);
+}
+
+
+/* =====================================================
+   FILE UPLOAD
+===================================================== */
+
+.upload{
+    position:relative;
+
+    padding:22px;
+
+    border:1px dashed #cfc8ba;
+
+    border-radius:12px;
+
+    background:#faf8f3;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.upload:hover{
+    border-color:#c9a76a;
+
+    background:#f7f2e8;
+}
+
+.upload-icon{
+    font-size:23px;
+}
+
+.upload strong{
+    display:block;
+
+    margin-top:7px;
+
+    font-size:9px;
+}
+
+.upload span{
+    display:block;
+
+    margin-top:4px;
+
+    color:#817d75;
+
+    font-size:7px;
+}
+
+.upload input{
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    opacity:0;
+
+    cursor:pointer;
+}
+
+.file-name{
+    margin-top:8px;
+
+    color:#4d9569;
+
+    font-size:8px;
+    font-weight:700;
+}
+
+
+/* =====================================================
+   SUBMIT
+===================================================== */
+
+.submit-row{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:12px;
+
+    margin-top:25px;
+
+    padding-top:20px;
+
+    border-top:1px solid #eee9df;
+}
+
+.submit-note{
+    max-width:330px;
+
+    color:#817d75;
+
+    font-size:7px;
+
+    line-height:1.6;
+}
+
+.submit-button{
+    min-width:180px;
+
+    padding:13px 18px;
+
+    border:0;
+
+    border-radius:10px;
+
+    background:#171715;
+
+    color:#fff;
+
+    cursor:pointer;
+
+    font-size:9px;
+    font-weight:800;
+
+    transition:.25s;
+}
+
+.submit-button:hover{
+    background:#c9a76a;
+
+    color:#171715;
+
+    transform:translateY(-2px);
+}
+
+
+/* =====================================================
+   RIGHT SIDE
+===================================================== */
+
+.side-column{
+    display:grid;
+
+    gap:13px;
+}
+
+.info-card{
+    padding:21px;
+
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+
+    border-radius:17px;
+}
+
+.info-card h3{
+    margin-top:6px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:16px;
+}
+
+.info-card > p{
+    margin-top:8px;
+
+    color:#817d75;
+
+    font-size:8px;
+
+    line-height:1.7;
+}
+
+
+/* =====================================================
+   PROCESS
+===================================================== */
+
+.process{
+    margin-top:18px;
+
+    display:grid;
+
+    gap:13px;
+}
+
+.process-item{
+    display:flex;
+
+    gap:10px;
+
+    align-items:flex-start;
+}
+
+.process-number{
+    width:28px;
+    height:28px;
+
+    flex-shrink:0;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:#eee9df;
+
+    font-size:8px;
+    font-weight:900;
+}
+
+.process-item strong{
+    display:block;
+
+    font-size:8px;
+}
+
+.process-item span{
+    display:block;
+
+    margin-top:3px;
+
+    color:#817d75;
+
+    font-size:7px;
+
+    line-height:1.5;
+}
+
+
+/* =====================================================
+   CONFIDENTIAL CARD
+===================================================== */
+
+.confidential{
+    background:#171715;
+
+    border-color:#171715;
+
+    color:white;
+}
+
+.confidential .eyebrow{
+    color:#c9a76a;
+}
+
+.confidential h3{
+    color:#fff;
+}
+
+.confidential p{
+    color:#aaa59d;
+}
+
+.confidential-list{
+    margin-top:15px;
+
+    display:grid;
+
+    gap:9px;
+}
+
+.confidential-list div{
+    display:flex;
+
+    gap:8px;
+
+    color:#bcb7ae;
+
+    font-size:7px;
+
+    line-height:1.5;
+}
+
+.confidential-list b{
+    color:#c9a76a;
+}
+
+
+/* =====================================================
+   SUCCESS MODAL
+===================================================== */
+
+.modal{
+    position:fixed;
+
+    inset:0;
+
+    z-index:5000;
+
+    display:grid;
+
+    place-items:center;
+
+    padding:20px;
+
+    background:rgba(0,0,0,.72);
+
+    backdrop-filter:blur(8px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.25s;
+}
+
+.modal.show{
+    opacity:1;
+
+    visibility:visible;
+}
+
+.modal-box{
+    width:min(450px,100%);
+
+    padding:30px;
+
+    background:#fffdf9;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.3);
+}
+
+.success-icon{
+    width:70px;
+    height:70px;
+
+    margin:auto;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:#e8f5ec;
+
+    color:#4d9569;
+
+    font-size:28px;
+
+    animation:pop .4s ease;
+}
+
+@keyframes pop{
+
+    0%{
+        transform:scale(.6);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+.modal-box h2{
+    margin-top:15px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:23px;
+}
+
+.modal-box p{
+    margin-top:8px;
+
+    color:#817d75;
+
+    font-size:9px;
+
+    line-height:1.7;
+}
+
+.report-id{
+    margin-top:15px;
+
+    padding:11px;
+
+    border-radius:9px;
+
+    background:#eee9df;
+
+    font-size:8px;
+}
+
+.report-id strong{
+    font-size:10px;
+}
+
+.modal-buttons{
+    display:flex;
+
+    gap:8px;
+
+    margin-top:18px;
+}
+
+.modal-btn{
+    flex:1;
+
+    padding:11px;
+
+    border:0;
+
+    border-radius:9px;
+
+    cursor:pointer;
+
+    font-size:8px;
+    font-weight:800;
+}
+
+.modal-close{
+    background:#eee9df;
+}
+
+.modal-home{
+    background:#171715;
+
+    color:#fff;
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast{
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    z-index:6000;
+
+    padding:12px 16px;
+
+    border-radius:10px;
+
+    background:#171715;
+
+    color:#fff;
+
+    font-size:9px;
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+    pointer-events:none;
+
+    transition:.25s;
+}
+
+.toast.show{
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1100px){
+
+    .page-grid{
+        grid-template-columns:1fr;
+    }
+
+    .side-column{
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+}
+
+@media(max-width:850px){
+
+    .sidebar{
+        width:72px;
+
+        padding:18px 9px;
+    }
+
+    .brand{
+        justify-content:center;
+    }
+
+    .brand-text,
+    .user-info,
+    .navigation .nav-text,
+    .sidebar-btn span{
+        display:none;
+    }
+
+    .user-box{
+        justify-content:center;
+    }
+
+    .navigation a{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:72px;
+
+        padding:22px;
+    }
+
+}
+
+@media(max-width:650px){
+
+    .main{
+        padding:15px;
+    }
+
+    .topbar h1{
+        font-size:25px;
+    }
+
+    .status{
+        display:none;
+    }
+
+    .form-card{
+        padding:20px;
+    }
+
+    .form-row{
+        grid-template-columns:1fr;
+    }
+
+    .priority-grid{
+        grid-template-columns:1fr;
+    }
+
+    .side-column{
+        grid-template-columns:1fr;
+    }
+
+    .submit-row{
+        display:grid;
+
+        grid-template-columns:1fr;
+    }
+
+    .submit-button{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+<a href="index.html" class="brand">
+
+<div class="brand-logo">
+✦
+</div>
+
+<div class="brand-text">
+
+<div class="brand-title">
+CAMPUS SOS
+</div>
+
+<div class="brand-subtitle">
+SAFETY COMMAND CENTER
+</div>
+
+</div>
+
+</a>
+
+
+<div class="user-box">
+
+<div class="avatar">
+S
+</div>
+
+<div class="user-info">
+
+<strong>
+Sameer
+</strong>
+
+<span>
+BCA · Section D
+</span>
+
+</div>
+
+<div class="online-dot"></div>
+
+</div>
+
+
+<nav class="navigation">
+
+<a href="index.html">
+
+<span class="nav-icon">⌂</span>
+
+<span class="nav-text">
+Overview
+</span>
+
+</a>
+
+
+<a href="emergency.html">
+
+<span class="nav-icon">◉</span>
+
+<span class="nav-text">
+Emergency Hub
+</span>
+
+</a>
+
+
+<a href="map.html">
+
+<span class="nav-icon">⌖</span>
+
+<span class="nav-text">
+Campus Map
+</span>
+
+</a>
+
+
+<a href="report.html" class="active">
+
+<span class="nav-icon">▱</span>
+
+<span class="nav-text">
+Incident Report
+</span>
+
+</a>
+
+
+<a href="contacts.html">
+
+<span class="nav-icon">☎</span>
+
+<span class="nav-text">
+Safety Contacts
+</span>
+
+</a>
+
+
+<a href="guide.html">
+
+<span class="nav-icon">✚</span>
+
+<span class="nav-text">
+Safety Guide
+</span>
+
+</a>
+
+
+<a href="profile.html">
+
+<span class="nav-icon">◎</span>
+
+<span class="nav-text">
+Profile & Settings
+</span>
+
+</a>
+
+</nav>
+
+
+<div class="sidebar-bottom">
+
+<button
+class="sidebar-btn sidebar-sos"
+onclick="goEmergency()">
+
+🆘
+
+<span>
+Emergency SOS
+</span>
+
+</button>
+
+
+<button
+class="sidebar-btn"
+onclick="goProfile()">
+
+◐
+
+<span>
+Settings
+</span>
+
+</button>
+
+</div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+<header class="topbar">
+
+<div>
+
+<span class="eyebrow">
+CAMPUS / INCIDENT MANAGEMENT
+</span>
+
+<h1>
+Report an Incident
+</h1>
+
+</div>
+
+
+<div class="status">
+● Secure reporting channel
+</div>
+
+</header>
+
+
+
+<div class="page-grid">
+
+
+<!-- =====================================================
+     FORM
+===================================================== -->
+
+<section class="form-card">
+
+
+<div class="form-header">
+
+<div class="form-icon">
+▱
+</div>
+
+<div>
+
+<h2>
+Submit an Incident Report
+</h2>
+
+<p>
+Help us keep the campus safe by reporting incidents.
+</p>
+
+</div>
+
+</div>
+
+
+
+<form id="incidentForm">
+
+
+<!-- INCIDENT -->
+
+<div class="form-section">
+
+<h3 class="form-section-title">
+Incident details
+</h3>
+
+
+<div class="form-row">
+
+
+<div class="field">
+
+<label>
+INCIDENT TYPE <span class="required">*</span>
+</label>
+
+<select id="incidentType" required>
+
+<option value="">
+Select incident type
+</option>
+
+<option>
+Harassment / Bullying
+</option>
+
+<option>
+Suspicious Activity
+</option>
+
+<option>
+Theft / Lost Item
+</option>
+
+<option>
+Medical Incident
+</option>
+
+<option>
+Fire / Smoke
+</option>
+
+<option>
+Electrical Hazard
+</option>
+
+<option>
+Infrastructure / Safety Hazard
+</option>
+
+<option>
+Other
+</option>
+
+</select>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+INCIDENT DATE <span class="required">*</span>
+</label>
+
+<input
+type="date"
+id="incidentDate"
+required>
+
+</div>
+
+</div>
+
+
+
+<div class="form-row">
+
+
+<div class="field">
+
+<label>
+APPROXIMATE TIME
+</label>
+
+<input
+type="time"
+id="incidentTime">
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+LOCATION <span class="required">*</span>
+</label>
+
+<select id="location" required>
+
+<option value="">
+Select location
+</option>
+
+<option>
+Main Gate
+</option>
+
+<option>
+Academic Block
+</option>
+
+<option>
+Library
+</option>
+
+<option>
+Computer Lab
+</option>
+
+<option>
+Cafeteria
+</option>
+
+<option>
+Sports Ground
+</option>
+
+<option>
+Hostel Area
+</option>
+
+<option>
+Parking Area
+</option>
+
+<option>
+Other Campus Location
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- PRIORITY -->
+
+<div class="form-section">
+
+<h3 class="form-section-title">
+How serious is the situation?
+</h3>
+
+
+<div class="priority-grid">
+
+
+<div class="priority-option">
+
+<input
+type="radio"
+name="priority"
+id="low"
+value="Low"
+checked>
+
+<label for="low">
+
+<strong>
+Low
+</strong>
+
+<span>
+No immediate danger
+</span>
+
+</label>
+
+</div>
+
+
+<div class="priority-option">
+
+<input
+type="radio"
+name="priority"
+id="medium"
+value="Medium">
+
+<label for="medium">
+
+<strong>
+Medium
+</strong>
+
+<span>
+Needs attention
+</span>
+
+</label>
+
+</div>
+
+
+<div class="priority-option">
+
+<input
+type="radio"
+name="priority"
+id="high"
+value="High">
+
+<label for="high">
+
+<strong>
+High
+</strong>
+
+<span>
+Immediate concern
+</span>
+
+</label>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<!-- DESCRIPTION -->
+
+<div class="form-section">
+
+<h3 class="form-section-title">
+Describe what happened
+</h3>
+
+
+<div class="field">
+
+<label>
+DESCRIPTION <span class="required">*</span>
+</label>
+
+<textarea
+id="description"
+maxlength="1000"
+placeholder="Briefly describe the incident, people involved, what happened and any other useful details..."
+required></textarea>
+
+<span
+class="help-text"
+id="charCount">
+0 / 1000 characters
+</span>
+
+</div>
+
+</div>
+
+
+
+<!-- FILE -->
+
+<div class="form-section">
+
+<h3 class="form-section-title">
+Supporting evidence
+</h3>
+
+
+<div class="upload">
+
+<div class="upload-icon">
+↥
+</div>
+
+<strong>
+Attach photo or document
+</strong>
+
+<span>
+JPG, PNG or PDF · Maximum 5 MB
+</span>
+
+<input
+type="file"
+id="evidence"
+accept=".jpg,.jpeg,.png,.pdf">
+
+<div
+class="file-name"
+id="fileName">
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- ANONYMOUS -->
+
+<div class="anonymous-box">
+
+<div class="anonymous-text">
+
+<strong>
+Submit anonymously
+</strong>
+
+<span>
+Your identity will not be displayed in the report.
+</span>
+
+</div>
+
+
+<label class="switch">
+
+<input
+type="checkbox"
+id="anonymous">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+
+
+<!-- SUBMIT -->
+
+<div class="submit-row">
+
+<div class="submit-note">
+
+By submitting this report, you confirm that the
+information provided is accurate to the best of
+your knowledge.
+
+</div>
+
+
+<button
+type="submit"
+class="submit-button">
+
+SUBMIT SECURE REPORT →
+
+</button>
+
+</div>
+
+
+</form>
+
+</section>
+
+
+
+<!-- =====================================================
+     RIGHT SIDE
+===================================================== -->
+
+<aside class="side-column">
+
+
+<div class="info-card">
+
+<span class="eyebrow">
+REPORTING PROCESS
+</span>
+
+<h3>
+What happens next?
+</h3>
+
+<p>
+Every submitted report follows a simple review process.
+</p>
+
+
+<div class="process">
+
+
+<div class="process-item">
+
+<div class="process-number">
+01
+</div>
+
+<div>
+
+<strong>
+Report received
+</strong>
+
+<span>
+Your report is registered with a unique reference ID.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="process-item">
+
+<div class="process-number">
+02
+</div>
+
+<div>
+
+<strong>
+Safety team reviews
+</strong>
+
+<span>
+The appropriate campus authority reviews the incident.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="process-item">
+
+<div class="process-number">
+03
+</div>
+
+<div>
+
+<strong>
+Response initiated
+</strong>
+
+<span>
+The relevant team takes appropriate action.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="process-item">
+
+<div class="process-number">
+04
+</div>
+
+<div>
+
+<strong>
+Status updated
+</strong>
+
+<span>
+The report can be tracked using its reference ID.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="info-card confidential">
+
+<span class="eyebrow">
+PRIVACY FIRST
+</span>
+
+<h3>
+Your safety matters.
+</h3>
+
+<p>
+Reports should contain only information relevant
+to the incident.
+</p>
+
+
+<div class="confidential-list">
+
+<div>
+<b>✓</b>
+Avoid unnecessary personal information.
+</div>
+
+<div>
+<b>✓</b>
+Use anonymous reporting when appropriate.
+</div>
+
+<div>
+<b>✓</b>
+Do not upload sensitive documents unnecessarily.
+</div>
+
+<div>
+<b>✓</b>
+For immediate danger, use Emergency SOS instead.
+</div>
+
+</div>
+
+</div>
+
+
+</aside>
+
+</div>
+
+</main>
+
+
+
+<!-- =====================================================
+     SUCCESS MODAL
+===================================================== -->
+
+<div
+class="modal"
+id="successModal">
+
+<div class="modal-box">
+
+<div class="success-icon">
+✓
+</div>
+
+<span class="eyebrow">
+REPORT SUCCESSFULLY SUBMITTED
+</span>
+
+<h2>
+Incident received
+</h2>
+
+<p>
+Your report has been recorded successfully.
+Keep the reference ID for future tracking.
+</p>
+
+
+<div class="report-id">
+
+REPORT ID:
+<br>
+
+<strong id="reportId">
+CS-000000
+</strong>
+
+</div>
+
+
+<div class="modal-buttons">
+
+<button
+class="modal-btn modal-close"
+onclick="closeModal()">
+
+Close
+
+</button>
+
+<button
+class="modal-btn modal-home"
+onclick="goHome()">
+
+Back to Overview
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+class="toast"
+id="toast">
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   SET CURRENT DATE
+===================================================== */
+
+const dateInput =
+document.getElementById("incidentDate");
+
+const today =
+new Date();
+
+const year =
+today.getFullYear();
+
+const month =
+String(today.getMonth()+1)
+.padStart(2,"0");
+
+const day =
+String(today.getDate())
+.padStart(2,"0");
+
+dateInput.value =
+`${year}-${month}-${day}`;
+
+
+/* =====================================================
+   CHARACTER COUNTER
+===================================================== */
+
+const description =
+document.getElementById("description");
+
+const charCount =
+document.getElementById("charCount");
+
+description.addEventListener(
+"input",
+function(){
+
+charCount.textContent =
+this.value.length +
+" / 1000 characters";
+
+});
+
+
+/* =====================================================
+   FILE PREVIEW
+===================================================== */
+
+const evidence =
+document.getElementById("evidence");
+
+const fileName =
+document.getElementById("fileName");
+
+evidence.addEventListener(
+"change",
+function(){
+
+if(!this.files.length){
+
+fileName.textContent = "";
+
+return;
+
+}
+
+const file =
+this.files[0];
+
+
+/*
+   5 MB validation
+*/
+
+const maxSize =
+5 * 1024 * 1024;
+
+
+if(file.size > maxSize){
+
+showToast(
+"File is larger than 5 MB."
+);
+
+this.value = "";
+
+fileName.textContent = "";
+
+return;
+
+}
+
+
+fileName.textContent =
+"✓ " + file.name;
+
+});
+
+
+/* =====================================================
+   FORM SUBMISSION
+===================================================== */
+
+document
+.getElementById("incidentForm")
+.addEventListener(
+"submit",
+function(event){
+
+event.preventDefault();
+
+
+const type =
+document.getElementById(
+"incidentType"
+).value;
+
+const location =
+document.getElementById(
+"location"
+).value;
+
+const desc =
+document.getElementById(
+"description"
+).value.trim();
+
+
+if(!type){
+
+showToast(
+"Please select an incident type."
+);
+
+return;
+
+}
+
+
+if(!location){
+
+showToast(
+"Please select the incident location."
+);
+
+return;
+
+}
+
+
+if(desc.length < 10){
+
+showToast(
+"Please provide more details about the incident."
+);
+
+return;
+
+}
+
+
+/*
+   Generate demo reference ID
+*/
+
+const random =
+Math.floor(
+100000 +
+Math.random() * 900000
+);
+
+
+const reportID =
+"CS-" + random;
+
+
+document.getElementById(
+"reportId"
+).textContent =
+reportID;
+
+
+/*
+   Save demo report locally.
+
+   This allows the project to remember
+   the submitted report on the same browser.
+*/
+
+const report = {
+
+id:reportID,
+
+type:type,
+
+date:dateInput.value,
+
+time:document
+.getElementById("incidentTime")
+.value,
+
+location:location,
+
+priority:document
+.querySelector(
+'input[name="priority"]:checked'
+).value,
+
+description:desc,
+
+anonymous:document
+.getElementById("anonymous")
+.checked,
+
+submittedAt:
+new Date().toISOString()
+
+};
+
+
+const existing =
+JSON.parse(
+localStorage.getItem(
+"campusSOSReports"
+) || "[]"
+);
+
+
+existing.push(report);
+
+
+localStorage.setItem(
+"campusSOSReports",
+JSON.stringify(existing)
+);
+
+
+/*
+   Show success
+*/
+
+document
+.getElementById("successModal")
+.classList.add("show");
+
+
+/*
+   Reset form after successful submission
+*/
+
+this.reset();
+
+dateInput.value =
+`${year}-${month}-${day}`;
+
+charCount.textContent =
+"0 / 1000 characters";
+
+fileName.textContent =
+"";
+
+});
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+function closeModal(){
+
+document
+.getElementById("successModal")
+.classList.remove("show");
+
+}
+
+
+document
+.getElementById("successModal")
+.addEventListener(
+"click",
+function(event){
+
+if(event.target === this){
+
+closeModal();
+
+}
+
+});
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+function showToast(message){
+
+const toast =
+document.getElementById("toast");
+
+toast.textContent =
+message;
+
+toast.classList.add("show");
+
+setTimeout(
+function(){
+
+toast.classList.remove("show");
+
+},
+2500
+);
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function goEmergency(){
+
+window.location.href =
+"emergency.html";
+
+}
+
+
+function goProfile(){
+
+window.location.href =
+"profile.html";
+
+}
+
+
+function goHome(){
+
+window.location.href =
+"index.html";
+
+}
+
+
+/* =====================================================
+   ESCAPE KEY
+===================================================== */
+
+document.addEventListener(
+"keydown",
+function(event){
+
+if(event.key === "Escape"){
+
+closeModal();
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

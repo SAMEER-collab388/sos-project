@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Safety Guide | Campus SOS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Inter",sans-serif;
+    background:#f4f1eb;
+    color:#171715;
+    min-height:100vh;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+
+    width:245px;
+
+    padding:24px 16px;
+
+    background:#151514;
+    color:#a8a49b;
+
+    border-right:1px solid #292824;
+
+    display:flex;
+    flex-direction:column;
+
+    z-index:1000;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:5px 8px 24px;
+}
+
+.brand-logo{
+    width:42px;
+    height:42px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:12px;
+
+    background:#c9a76a;
+    color:#151514;
+
+    font-size:20px;
+    font-weight:900;
+}
+
+.brand-title{
+    color:#fff;
+
+    font-size:13px;
+    font-weight:800;
+
+    letter-spacing:.08em;
+}
+
+.brand-subtitle{
+    margin-top:4px;
+
+    color:#77736c;
+
+    font-size:7px;
+    font-weight:700;
+
+    letter-spacing:.16em;
+}
+
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:11px;
+
+    background:#201f1c;
+
+    border:1px solid #34312c;
+
+    border-radius:14px;
+}
+
+.avatar{
+    width:37px;
+    height:37px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:#c9a76a;
+    color:#151514;
+
+    font-weight:900;
+}
+
+.user-info strong{
+    display:block;
+
+    color:white;
+
+    font-size:11px;
+}
+
+.user-info span{
+    display:block;
+
+    margin-top:3px;
+
+    color:#77736c;
+
+    font-size:8px;
+}
+
+.online-dot{
+    width:7px;
+    height:7px;
+
+    margin-left:auto;
+
+    border-radius:50%;
+
+    background:#5fc485;
+
+    box-shadow:0 0 10px #5fc485;
+}
+
+.navigation{
+    margin-top:20px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:4px;
+}
+
+.navigation a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    color:#918d85;
+
+    font-size:10px;
+    font-weight:600;
+
+    transition:.25s;
+}
+
+.navigation a:hover{
+    background:#292723;
+    color:#fff;
+}
+
+.navigation a.active{
+    background:#292723;
+    color:#fff;
+}
+
+.nav-icon{
+    width:20px;
+
+    text-align:center;
+
+    font-size:15px;
+}
+
+.sidebar-bottom{
+    margin-top:auto;
+
+    display:grid;
+
+    gap:8px;
+}
+
+.sidebar-btn{
+    padding:11px;
+
+    border-radius:10px;
+
+    border:1px solid #3a3731;
+
+    background:transparent;
+
+    color:#aaa59c;
+
+    cursor:pointer;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+.sidebar-sos{
+    background:#3a2021;
+
+    border-color:#673235;
+
+    color:#ffd7d9;
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main{
+    margin-left:245px;
+
+    padding:30px 40px;
+
+    max-width:1550px;
+}
+
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:25px;
+}
+
+.eyebrow{
+    font-size:8px;
+    font-weight:800;
+
+    letter-spacing:.17em;
+
+    color:#817d75;
+}
+
+.topbar h1{
+    margin-top:5px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:30px;
+    font-weight:800;
+}
+
+.status{
+    padding:9px 13px;
+
+    border-radius:20px;
+
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+
+    color:#4d9569;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+    position:relative;
+
+    overflow:hidden;
+
+    min-height:270px;
+
+    padding:35px;
+
+    border-radius:23px;
+
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            #4b4131 0%,
+            #282620 34%,
+            #171715 72%
+        );
+
+    color:#fff;
+
+    box-shadow:
+        0 22px 55px rgba(30,27,21,.13);
+}
+
+.hero::before{
+    content:"";
+
+    position:absolute;
+
+    width:330px;
+    height:330px;
+
+    right:-130px;
+    bottom:-190px;
+
+    border:1px solid rgba(201,167,106,.18);
+
+    border-radius:50%;
+}
+
+.hero-content{
+    position:relative;
+
+    z-index:2;
+
+    max-width:720px;
+}
+
+.hero-badge{
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding:7px 11px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.07);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    color:#d4c9b5;
+
+    font-size:8px;
+    font-weight:800;
+}
+
+.hero h2{
+    margin-top:14px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:42px;
+
+    line-height:1.08;
+}
+
+.hero h2 span{
+    color:#c9a76a;
+}
+
+.hero p{
+    margin-top:12px;
+
+    color:#aaa59d;
+
+    font-size:9px;
+
+    line-height:1.8;
+
+    max-width:600px;
+}
+
+
+/* =====================================================
+   QUICK EMERGENCY BAR
+===================================================== */
+
+.quick-bar{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:10px;
+
+    margin-top:-35px;
+
+    padding:0 20px;
+
+    position:relative;
+
+    z-index:10;
+}
+
+.quick-item{
+    padding:15px;
+
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+
+    border-radius:14px;
+
+    box-shadow:
+        0 12px 30px rgba(35,31,24,.08);
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.quick-item:hover{
+    transform:translateY(-4px);
+
+    border-color:#c9a76a;
+}
+
+.quick-icon{
+    width:34px;
+    height:34px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:10px;
+
+    background:#eee9df;
+
+    font-size:14px;
+}
+
+.quick-item strong{
+    display:block;
+
+    margin-top:9px;
+
+    font-size:9px;
+}
+
+.quick-item span{
+    display:block;
+
+    margin-top:3px;
+
+    color:#817d75;
+
+    font-size:7px;
+}
+
+
+/* =====================================================
+   SECTION
+===================================================== */
+
+.section{
+    margin-top:42px;
+}
+
+.section-head{
+    display:flex;
+
+    align-items:end;
+
+    justify-content:space-between;
+
+    margin-bottom:15px;
+}
+
+.section-title{
+    margin-top:5px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:22px;
+}
+
+
+/* =====================================================
+   SEARCH + FILTER
+===================================================== */
+
+.controls{
+    display:flex;
+
+    gap:8px;
+}
+
+.search{
+    width:210px;
+
+    padding:10px 12px;
+
+    border:1px solid #ded8cd;
+
+    border-radius:9px;
+
+    outline:none;
+
+    background:#fffdf9;
+
+    font-size:8px;
+}
+
+.search:focus{
+    border-color:#c9a76a;
+}
+
+.filter{
+    padding:10px 12px;
+
+    border:1px solid #ded8cd;
+
+    border-radius:9px;
+
+    outline:none;
+
+    background:#fffdf9;
+
+    font-size:8px;
+}
+
+
+/* =====================================================
+   GUIDE GRID
+===================================================== */
+
+.guide-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:13px;
+}
+
+.guide-card{
+    background:#fffdf9;
+
+    border:1px solid #ded8cd;
+
+    border-radius:17px;
+
+    overflow:hidden;
+
+    transition:.25s;
+}
+
+.guide-card:hover{
+    border-color:#c9a76a;
+
+    box-shadow:
+        0 18px 40px rgba(35,31,24,.08);
+}
+
+.guide-head{
+    display:flex;
+
+    align-items:center;
+
+    gap:13px;
+
+    padding:20px;
+
+    cursor:pointer;
+}
+
+.guide-icon{
+    width:46px;
+    height:46px;
+
+    flex-shrink:0;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:13px;
+
+    background:#eee9df;
+
+    font-size:18px;
+}
+
+.guide-title{
+    flex:1;
+}
+
+.guide-title h3{
+    font-family:"Manrope",sans-serif;
+
+    font-size:14px;
+}
+
+.guide-title span{
+    display:block;
+
+    margin-top:4px;
+
+    color:#817d75;
+
+    font-size:7px;
+}
+
+.chevron{
+    font-size:15px;
+
+    color:#817d75;
+
+    transition:.25s;
+}
+
+.guide-card.open .chevron{
+    transform:rotate(180deg);
+}
+
+
+/* =====================================================
+   GUIDE BODY
+===================================================== */
+
+.guide-body{
+    max-height:0;
+
+    overflow:hidden;
+
+    transition:max-height .35s ease;
+}
+
+.guide-inner{
+    padding:0 20px 20px;
+
+    border-top:1px solid #eee9df;
+}
+
+.guide-inner p{
+    margin-top:15px;
+
+    color:#817d75;
+
+    font-size:8px;
+
+    line-height:1.7;
+}
+
+.steps{
+    margin-top:15px;
+
+    display:grid;
+
+    gap:9px;
+}
+
+.step{
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:10px;
+}
+
+.step-number{
+    width:25px;
+    height:25px;
+
+    flex-shrink:0;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:#171715;
+
+    color:#c9a76a;
+
+    font-size:7px;
+    font-weight:900;
+}
+
+.step strong{
+    display:block;
+
+    font-size:8px;
+}
+
+.step span{
+    display:block;
+
+    margin-top:3px;
+
+    color:#817d75;
+
+    font-size:7px;
+
+    line-height:1.5;
+}
+
+.do-not{
+    margin-top:14px;
+
+    padding:12px;
+
+    border-left:3px solid #c9343d;
+
+    border-radius:8px;
+
+    background:#fff1f1;
+}
+
+.do-not strong{
+    display:block;
+
+    color:#a72932;
+
+    font-size:8px;
+}
+
+.do-not span{
+    display:block;
+
+    margin-top:4px;
+
+    color:#8f6265;
+
+    font-size:7px;
+
+    line-height:1.5;
+}
+
+
+/* =====================================================
+   GOLDEN RULE
+===================================================== */
+
+.rule-card{
+    position:relative;
+
+    overflow:hidden;
+
+    padding:25px;
+
+    margin-top:13px;
+
+    border-radius:18px;
+
+    background:#171715;
+
+    color:white;
+}
+
+.rule-card::after{
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    right:-70px;
+    top:-90px;
+
+    border:1px solid rgba(201,167,106,.2);
+
+    border-radius:50%;
+}
+
+.rule-card h3{
+    position:relative;
+
+    z-index:2;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:19px;
+}
+
+.rule-card p{
+    position:relative;
+
+    z-index:2;
+
+    max-width:720px;
+
+    margin-top:8px;
+
+    color:#aaa59d;
+
+    font-size:8px;
+
+    line-height:1.7;
+}
+
+.rule-card strong{
+    color:#c9a76a;
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal{
+    position:fixed;
+
+    inset:0;
+
+    z-index:5000;
+
+    display:grid;
+
+    place-items:center;
+
+    padding:20px;
+
+    background:rgba(0,0,0,.7);
+
+    backdrop-filter:blur(8px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.2s;
+}
+
+.modal.show{
+    opacity:1;
+
+    visibility:visible;
+}
+
+.modal-box{
+    width:min(440px,100%);
+
+    padding:30px;
+
+    background:#fffdf9;
+
+    border-radius:21px;
+
+    text-align:center;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.3);
+}
+
+.modal-icon{
+    width:65px;
+    height:65px;
+
+    margin:auto;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:#3a2021;
+
+    color:#ffd7d9;
+
+    font-size:23px;
+}
+
+.modal-box h2{
+    margin-top:14px;
+
+    font-family:"Manrope",sans-serif;
+
+    font-size:22px;
+}
+
+.modal-box p{
+    margin-top:7px;
+
+    color:#817d75;
+
+    font-size:9px;
+
+    line-height:1.7;
+}
+
+.modal-btn{
+    width:100%;
+
+    margin-top:18px;
+
+    padding:11px;
+
+    border:0;
+
+    border-radius:9px;
+
+    background:#171715;
+
+    color:white;
+
+    font-size:9px;
+    font-weight:800;
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast{
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    z-index:6000;
+
+    padding:12px 16px;
+
+    border-radius:10px;
+
+    background:#171715;
+
+    color:#fff;
+
+    font-size:9px;
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+    pointer-events:none;
+
+    transition:.25s;
+}
+
+.toast.show{
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1100px){
+
+    .quick-bar{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:850px){
+
+    .sidebar{
+        width:72px;
+
+        padding:18px 9px;
+    }
+
+    .brand{
+        justify-content:center;
+    }
+
+    .brand-text,
+    .user-info,
+    .navigation .nav-text,
+    .sidebar-btn span{
+        display:none;
+    }
+
+    .user-box{
+        justify-content:center;
+    }
+
+    .navigation a{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:72px;
+
+        padding:22px;
+    }
+
+    .guide-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:650px){
+
+    .main{
+        padding:15px;
+    }
+
+    .topbar h1{
+        font-size:25px;
+    }
+
+    .status{
+        display:none;
+    }
+
+    .hero{
+        padding:27px;
+
+        min-height:300px;
+    }
+
+    .hero h2{
+        font-size:34px;
+    }
+
+    .quick-bar{
+        grid-template-columns:1fr 1fr;
+
+        padding:0 10px;
+
+        margin-top:-25px;
+    }
+
+    .section-head{
+        display:block;
+    }
+
+    .controls{
+        display:grid;
+
+        grid-template-columns:1fr;
+
+        margin-top:12px;
+    }
+
+    .search{
+        width:100%;
+    }
+
+    .filter{
+        width:100%;
+    }
+
+}
+
+@media(max-width:430px){
+
+    .quick-bar{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+<a href="index.html" class="brand">
+
+<div class="brand-logo">
+✦
+</div>
+
+<div class="brand-text">
+
+<div class="brand-title">
+CAMPUS SOS
+</div>
+
+<div class="brand-subtitle">
+SAFETY COMMAND CENTER
+</div>
+
+</div>
+
+</a>
+
+
+<div class="user-box">
+
+<div class="avatar">
+S
+</div>
+
+<div class="user-info">
+
+<strong>
+Sameer
+</strong>
+
+<span>
+BCA · Section D
+</span>
+
+</div>
+
+<div class="online-dot"></div>
+
+</div>
+
+
+<nav class="navigation">
+
+<a href="index.html">
+
+<span class="nav-icon">⌂</span>
+
+<span class="nav-text">
+Overview
+</span>
+
+</a>
+
+
+<a href="emergency.html">
+
+<span class="nav-icon">◉</span>
+
+<span class="nav-text">
+Emergency Hub
+</span>
+
+</a>
+
+
+<a href="map.html">
+
+<span class="nav-icon">⌖</span>
+
+<span class="nav-text">
+Campus Map
+</span>
+
+</a>
+
+
+<a href="report.html">
+
+<span class="nav-icon">▱</span>
+
+<span class="nav-text">
+Incident Report
+</span>
+
+</a>
+
+
+<a href="contacts.html">
+
+<span class="nav-icon">☎</span>
+
+<span class="nav-text">
+Safety Contacts
+</span>
+
+</a>
+
+
+<a href="guide.html" class="active">
+
+<span class="nav-icon">✚</span>
+
+<span class="nav-text">
+Safety Guide
+</span>
+
+</a>
+
+
+<a href="profile.html">
+
+<span class="nav-icon">◎</span>
+
+<span class="nav-text">
+Profile & Settings
+</span>
+
+</a>
+
+</nav>
+
+
+<div class="sidebar-bottom">
+
+<button
+class="sidebar-btn sidebar-sos"
+onclick="goEmergency()">
+
+🆘
+
+<span>
+Emergency SOS
+</span>
+
+</button>
+
+
+<button
+class="sidebar-btn"
+onclick="goProfile()">
+
+◐
+
+<span>
+Settings
+</span>
+
+</button>
+
+</div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+<header class="topbar">
+
+<div>
+
+<span class="eyebrow">
+CAMPUS / SAFETY KNOWLEDGE
+</span>
+
+<h1>
+Safety Guide
+</h1>
+
+</div>
+
+
+<div class="status">
+● Safety information available
+</div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="hero-badge">
+✦ CAMPUS SAFETY HANDBOOK
+</div>
+
+
+<h2>
+Know what to do
+<br>
+<span>before it matters.</span>
+</h2>
+
+
+<p>
+
+Quick, practical guidance for common campus
+emergencies. Stay calm, protect yourself first,
+and contact the appropriate response team.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     QUICK ACCESS
+===================================================== -->
+
+<div class="quick-bar">
+
+
+<div
+class="quick-item"
+onclick="openEmergencyGuide('Emergency SOS')">
+
+<div class="quick-icon">
+🆘
+</div>
+
+<strong>
+Emergency SOS
+</strong>
+
+<span>
+Immediate assistance
+</span>
+
+</div>
+
+
+<div
+class="quick-item"
+onclick="openEmergencyGuide('Fire Safety')">
+
+<div class="quick-icon">
+🔥
+</div>
+
+<strong>
+Fire Safety
+</strong>
+
+<span>
+Evacuate safely
+</span>
+
+</div>
+
+
+<div
+class="quick-item"
+onclick="openEmergencyGuide('Medical Emergency')">
+
+<div class="quick-icon">
+✚
+</div>
+
+<strong>
+Medical Emergency
+</strong>
+
+<span>
+Get medical help
+</span>
+
+</div>
+
+
+<div
+class="quick-item"
+onclick="openEmergencyGuide('Suspicious Activity')">
+
+<div class="quick-icon">
+🛡
+</div>
+
+<strong>
+Suspicious Activity
+</strong>
+
+<span>
+Stay alert
+</span>
+
+</div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     GUIDES
+===================================================== -->
+
+<section class="section">
+
+
+<div class="section-head">
+
+<div>
+
+<span class="eyebrow">
+STEP-BY-STEP GUIDANCE
+</span>
+
+<h2 class="section-title">
+Emergency scenarios
+</h2>
+
+</div>
+
+
+<div class="controls">
+
+<input
+type="text"
+id="search"
+class="search"
+placeholder="Search safety guides..."
+oninput="filterGuides()">
+
+
+<select
+id="categoryFilter"
+class="filter"
+onchange="filterGuides()">
+
+<option value="all">
+All categories
+</option>
+
+<option value="emergency">
+Emergency
+</option>
+
+<option value="medical">
+Medical
+</option>
+
+<option value="security">
+Security
+</option>
+
+<option value="environment">
+Environment
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+
+<div
+class="guide-grid"
+id="guideGrid">
+
+
+<!-- =====================================================
+     FIRE
+===================================================== -->
+
+<article
+class="guide-card"
+data-title="fire emergency fire safety"
+data-category="environment">
+
+
+<div
+class="guide-head"
+onclick="toggleGuide(this)">
+
+<div class="guide-icon">
+🔥
+</div>
+
+<div class="guide-title">
+
+<h3>
+Fire or Smoke
+</h3>
+
+<span>
+Environment · Emergency
+</span>
+
+</div>
+
+<div class="chevron">
+⌄
+</div>
+
+</div>
+
+
+<div class="guide-body">
+
+<div class="guide-inner">
+
+<p>
+If you discover smoke or fire, prioritize your
+own safety and alert people nearby.
+</p>
+
+
+<div class="steps">
+
+<div class="step">
+
+<div class="step-number">
+01
+</div>
+
+<div>
+
+<strong>
+Raise the alarm
+</strong>
+
+<span>
+Alert nearby students and contact campus security.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+02
+</div>
+
+<div>
+
+<strong>
+Leave the area
+</strong>
+
+<span>
+Use the nearest safe exit and avoid elevators.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+03
+</div>
+
+<div>
+
+<strong>
+Move to assembly area
+</strong>
+
+<span>
+Stay outside and follow campus evacuation instructions.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="do-not">
+
+<strong>
+DO NOT
+</strong>
+
+<span>
+Return inside a burning building to collect belongings.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</article>
+
+
+
+<!-- =====================================================
+     MEDICAL
+===================================================== -->
+
+<article
+class="guide-card"
+data-title="medical injury first aid"
+data-category="medical">
+
+
+<div
+class="guide-head"
+onclick="toggleGuide(this)">
+
+<div class="guide-icon">
+✚
+</div>
+
+<div class="guide-title">
+
+<h3>
+Medical Emergency
+</h3>
+
+<span>
+Medical · Immediate response
+</span>
+
+</div>
+
+<div class="chevron">
+⌄
+</div>
+
+</div>
+
+
+<div class="guide-body">
+
+<div class="guide-inner">
+
+<p>
+When someone is seriously injured or suddenly
+becomes unwell, get professional help quickly.
+</p>
+
+
+<div class="steps">
+
+<div class="step">
+
+<div class="step-number">
+01
+</div>
+
+<div>
+
+<strong>
+Check the situation
+</strong>
+
+<span>
+Make sure the area is safe before approaching.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+02
+</div>
+
+<div>
+
+<strong>
+Contact medical assistance
+</strong>
+
+<span>
+Call the campus medical centre or emergency services.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+03
+</div>
+
+<div>
+
+<strong>
+Share your location
+</strong>
+
+<span>
+Clearly tell responders where the injured person is.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="do-not">
+
+<strong>
+DO NOT
+</strong>
+
+<span>
+Move a seriously injured person unnecessarily unless there is immediate danger.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</article>
+
+
+
+<!-- =====================================================
+     SUSPICIOUS ACTIVITY
+===================================================== -->
+
+<article
+class="guide-card"
+data-title="suspicious activity security"
+data-category="security">
+
+
+<div
+class="guide-head"
+onclick="toggleGuide(this)">
+
+<div class="guide-icon">
+🛡
+</div>
+
+<div class="guide-title">
+
+<h3>
+Suspicious Activity
+</h3>
+
+<span>
+Security · Awareness
+</span>
+
+</div>
+
+<div class="chevron">
+⌄
+</div>
+
+</div>
+
+
+<div class="guide-body">
+
+<div class="guide-inner">
+
+<p>
+If you notice suspicious behaviour or an unfamiliar
+object, keep your distance and inform security.
+</p>
+
+
+<div class="steps">
+
+<div class="step">
+
+<div class="step-number">
+01
+</div>
+
+<div>
+
+<strong>
+Do not approach
+</strong>
+
+<span>
+Maintain a safe distance from suspicious people or objects.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+02
+</div>
+
+<div>
+
+<strong>
+Move to a safe area
+</strong>
+
+<span>
+Leave the immediate area calmly if necessary.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+03
+</div>
+
+<div>
+
+<strong>
+Report it
+</strong>
+
+<span>
+Provide security with the location and useful observations.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="do-not">
+
+<strong>
+DO NOT
+</strong>
+
+<span>
+Touch, move or investigate an unattended suspicious object.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</article>
+
+
+
+<!-- =====================================================
+     HARASSMENT
+===================================================== -->
+
+<article
+class="guide-card"
+data-title="harassment bullying student safety"
+data-category="security">
+
+
+<div
+class="guide-head"
+onclick="toggleGuide(this)">
+
+<div class="guide-icon">
+◉
+</div>
+
+<div class="guide-title">
+
+<h3>
+Harassment or Bullying
+</h3>
+
+<span>
+Security · Student safety
+</span>
+
+</div>
+
+<div class="chevron">
+⌄
+</div>
+
+</div>
+
+
+<div class="guide-body">
+
+<div class="guide-inner">
+
+<p>
+If you experience or witness harassment, prioritize
+personal safety and report through the appropriate channel.
+</p>
+
+
+<div class="steps">
+
+<div class="step">
+
+<div class="step-number">
+01
+</div>
+
+<div>
+
+<strong>
+Move to a safe place
+</strong>
+
+<span>
+Stay near trusted people or a monitored campus area.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+02
+</div>
+
+<div>
+
+<strong>
+Contact support
+</strong>
+
+<span>
+Reach campus security, student support or another trusted authority.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+03
+</div>
+
+<div>
+
+<strong>
+Document the incident
+</strong>
+
+<span>
+Record relevant details when it is safe to do so.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="do-not">
+
+<strong>
+DO NOT
+</strong>
+
+<span>
+Put yourself in additional danger to collect evidence.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</article>
+
+
+
+<!-- =====================================================
+     EARTHQUAKE
+===================================================== -->
+
+<article
+class="guide-card"
+data-title="earthquake natural disaster"
+data-category="environment">
+
+
+<div
+class="guide-head"
+onclick="toggleGuide(this)">
+
+<div class="guide-icon">
+◈
+</div>
+
+<div class="guide-title">
+
+<h3>
+Earthquake
+</h3>
+
+<span>
+Environment · Natural disaster
+</span>
+
+</div>
+
+<div class="chevron">
+⌄
+</div>
+
+</div>
+
+
+<div class="guide-body">
+
+<div class="guide-inner">
+
+<p>
+During an earthquake, protect yourself from falling
+objects and follow official evacuation instructions.
+</p>
+
+
+<div class="steps">
+
+<div class="step">
+
+<div class="step-number">
+01
+</div>
+
+<div>
+
+<strong>
+Drop and cover</strong>
+
+<span>
+Get low, cover your head and protect yourself under sturdy furniture if available.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+02
+</div>
+
+<div>
+
+<strong>
+Stay away from glass</strong>
+
+<span>
+Move away from windows and objects that may fall.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+03
+</div>
+
+<div>
+
+<strong>
+Follow instructions</strong>
+
+<span>
+After shaking stops, follow campus emergency instructions.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="do-not">
+
+<strong>
+DO NOT
+</strong>
+
+<span>
+Use elevators during an earthquake or immediately afterward.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</article>
+
+
+
+<!-- =====================================================
+     ELECTRICAL
+===================================================== -->
+
+<article
+class="guide-card"
+data-title="electrical shock electricity"
+data-category="emergency">
+
+
+<div
+class="guide-head"
+onclick="toggleGuide(this)">
+
+<div class="guide-icon">
+⚡
+</div>
+
+<div class="guide-title">
+
+<h3>
+Electrical Emergency
+</h3>
+
+<span>
+Emergency · Electrical safety
+</span>
+
+</div>
+
+<div class="chevron">
+⌄
+</div>
+
+</div>
+
+
+<div class="guide-body">
+
+<div class="guide-inner">
+
+<p>
+Electrical faults can become dangerous very quickly.
+Keep away from damaged electrical equipment.
+</p>
+
+
+<div class="steps">
+
+<div class="step">
+
+<div class="step-number">
+01
+</div>
+
+<div>
+
+<strong>
+Keep distance
+</strong>
+
+<span>
+Do not touch exposed wires or damaged equipment.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+02
+</div>
+
+<div>
+
+<strong>
+Alert others
+</strong>
+
+<span>
+Keep students away from the affected area.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+03
+</div>
+
+<div>
+
+<strong>
+Contact responsible staff</strong>
+
+<span>
+Report the fault to campus security or maintenance.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="do-not">
+
+<strong>
+DO NOT
+</strong>
+
+<span>
+Touch someone experiencing an electrical shock while they may still be in contact with the electrical source.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</article>
+
+
+
+<!-- =====================================================
+     LOST PERSON
+===================================================== -->
+
+<article
+class="guide-card"
+data-title="lost student missing person"
+data-category="security">
+
+
+<div
+class="guide-head"
+onclick="toggleGuide(this)">
+
+<div class="guide-icon">
+⌖
+</div>
+
+<div class="guide-title">
+
+<h3>
+Lost / Missing Student
+</h3>
+
+<span>
+Security · Assistance
+</span>
+
+</div>
+
+<div class="chevron">
+⌄
+</div>
+
+</div>
+
+
+<div class="guide-body">
+
+<div class="guide-inner">
+
+<p>
+If a student is missing or cannot be located,
+contact the appropriate campus authority promptly.
+</p>
+
+
+<div class="steps">
+
+<div class="step">
+
+<div class="step-number">
+01
+</div>
+
+<div>
+
+<strong>
+Contact security</strong>
+
+<span>
+Provide the student's name and last known location.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+02
+</div>
+
+<div>
+
+<strong>
+Share useful information</strong>
+
+<span>
+Mention clothing, time last seen and relevant details.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+03
+</div>
+
+<div>
+
+<strong>
+Follow official instructions</strong>
+
+<span>
+Let campus staff coordinate the response.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</article>
+
+
+
+<!-- =====================================================
+     NIGHT SAFETY
+===================================================== -->
+
+<article
+class="guide-card"
+data-title="night safety travel"
+data-category="security">
+
+
+<div
+class="guide-head"
+onclick="toggleGuide(this)">
+
+<div class="guide-icon">
+☾
+</div>
+
+<div class="guide-title">
+
+<h3>
+Night Safety
+</h3>
+
+<span>
+Security · Personal safety
+</span>
+
+</div>
+
+<div class="chevron">
+⌄
+</div>
+
+</div>
+
+
+<div class="guide-body">
+
+<div class="guide-inner">
+
+<p>
+Take additional precautions when moving around campus
+during low-traffic or late-night hours.
+</p>
+
+
+<div class="steps">
+
+<div class="step">
+
+<div class="step-number">
+01
+</div>
+
+<div>
+
+<strong>
+Use well-lit routes</strong>
+
+<span>
+Prefer active and monitored campus areas.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+02
+</div>
+
+<div>
+
+<strong>
+Stay connected</strong>
+
+<span>
+Keep your phone accessible and let a trusted person know your route.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+03
+</div>
+
+<div>
+
+<strong>
+Ask for assistance</strong>
+
+<span>
+Contact campus security if you feel unsafe.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</article>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     GOLDEN RULE
+===================================================== -->
+
+<div class="rule-card">
+
+<h3>
+The Campus SOS golden rule
+</h3>
+
+<p>
+
+<strong>Protect yourself first.</strong>
+Move away from immediate danger when possible,
+stay calm, share your location clearly and contact
+the appropriate emergency response team.
+
+</p>
+
+</div>
+
+
+</section>
+
+</main>
+
+
+
+<!-- =====================================================
+     EMERGENCY MODAL
+===================================================== -->
+
+<div
+class="modal"
+id="emergencyModal">
+
+<div class="modal-box">
+
+<div class="modal-icon">
+🆘
+</div>
+
+<span class="eyebrow">
+CAMPUS EMERGENCY
+</span>
+
+<h2 id="modalTitle">
+Emergency
+</h2>
+
+<p id="modalText">
+If this is an active emergency, use the Emergency Hub to request immediate assistance.
+</p>
+
+<button
+class="modal-btn"
+onclick="goEmergency()">
+
+OPEN EMERGENCY HUB
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+class="toast"
+id="toast">
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   GUIDE ACCORDION
+===================================================== */
+
+function toggleGuide(header){
+
+const card =
+header.parentElement;
+
+const body =
+card.querySelector(".guide-body");
+
+
+const isOpen =
+card.classList.contains("open");
+
+
+/*
+   Close all other guides
+*/
+
+document
+.querySelectorAll(".guide-card")
+.forEach(item=>{
+
+item.classList.remove("open");
+
+const itemBody =
+item.querySelector(".guide-body");
+
+itemBody.style.maxHeight =
+null;
+
+});
+
+
+/*
+   Open selected guide
+*/
+
+if(!isOpen){
+
+card.classList.add("open");
+
+body.style.maxHeight =
+body.scrollHeight + "px";
+
+}
+
+}
+
+
+/* =====================================================
+   SEARCH + CATEGORY FILTER
+===================================================== */
+
+function filterGuides(){
+
+const query =
+document
+.getElementById("search")
+.value
+.toLowerCase()
+.trim();
+
+const category =
+document
+.getElementById("categoryFilter")
+.value;
+
+
+const cards =
+document
+.querySelectorAll(".guide-card");
+
+
+cards.forEach(card=>{
+
+const title =
+card.dataset.title
+.toLowerCase();
+
+const cardCategory =
+card.dataset.category;
+
+
+const matchesSearch =
+title.includes(query);
+
+
+const matchesCategory =
+category === "all" ||
+cardCategory === category;
+
+
+if(matchesSearch && matchesCategory){
+
+card.style.display =
+"block";
+
+}else{
+
+card.style.display =
+"none";
+
+}
+
+});
+
+}
+
+
+/* =====================================================
+   QUICK EMERGENCY GUIDE
+===================================================== */
+
+function openEmergencyGuide(title){
+
+document.getElementById(
+"modalTitle"
+).textContent =
+title;
+
+document.getElementById(
+"modalText"
+).textContent =
+"Review the relevant safety instructions and use the Emergency Hub if immediate assistance is required.";
+
+document
+.getElementById("emergencyModal")
+.classList.add("show");
+
+}
+
+
+/* =====================================================
+   CLOSE MODAL
+===================================================== */
+
+document
+.getElementById("emergencyModal")
+.addEventListener(
+"click",
+function(event){
+
+if(event.target === this){
+
+this.classList.remove("show");
+
+}
+
+});
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function goEmergency(){
+
+window.location.href =
+"emergency.html";
+
+}
+
+
+function goProfile(){
+
+window.location.href =
+"profile.html";
+
+}
+
+
+/* =====================================================
+   ESCAPE
+===================================================== */
+
+document.addEventListener(
+"keydown",
+function(event){
+
+if(event.key === "Escape"){
+
+document
+.getElementById("emergencyModal")
+.classList.remove("show");
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

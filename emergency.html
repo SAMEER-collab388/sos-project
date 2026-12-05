@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Emergency Hub | Campus SOS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Inter",sans-serif;
+    background:#f4f1eb;
+    color:#171715;
+    min-height:100vh;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    font-family:inherit;
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:245px;
+    padding:24px 16px;
+    background:#151514;
+    color:#a8a49b;
+    display:flex;
+    flex-direction:column;
+    border-right:1px solid #292824;
+    z-index:1000;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:5px 8px 24px;
+}
+
+.brand-logo{
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    background:#c9a76a;
+    color:#151514;
+    font-size:20px;
+    font-weight:900;
+}
+
+.brand-title{
+    color:#fff;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.08em;
+}
+
+.brand-subtitle{
+    margin-top:4px;
+    color:#77736c;
+    font-size:7px;
+    font-weight:700;
+    letter-spacing:.16em;
+}
+
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:11px;
+    background:#201f1c;
+    border:1px solid #34312c;
+    border-radius:14px;
+}
+
+.avatar{
+    width:37px;
+    height:37px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#c9a76a;
+    color:#151514;
+    font-weight:900;
+}
+
+.user-info strong{
+    display:block;
+    color:#fff;
+    font-size:11px;
+}
+
+.user-info span{
+    display:block;
+    margin-top:3px;
+    color:#77736c;
+    font-size:8px;
+}
+
+.online-dot{
+    width:7px;
+    height:7px;
+    margin-left:auto;
+    border-radius:50%;
+    background:#5fc485;
+    box-shadow:0 0 10px #5fc485;
+}
+
+.navigation{
+    margin-top:20px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.navigation a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px;
+    border-radius:10px;
+    color:#918d85;
+    font-size:10px;
+    font-weight:600;
+    transition:.25s;
+}
+
+.navigation a:hover,
+.navigation a.active{
+    background:#292723;
+    color:#fff;
+}
+
+.nav-icon{
+    width:20px;
+    text-align:center;
+    font-size:15px;
+}
+
+.sidebar-bottom{
+    margin-top:auto;
+    display:grid;
+    gap:8px;
+}
+
+.sidebar-btn{
+    padding:11px;
+    border-radius:10px;
+    border:1px solid #3a3731;
+    background:transparent;
+    color:#aaa59c;
+    cursor:pointer;
+    font-size:9px;
+    font-weight:700;
+}
+
+.sidebar-sos{
+    background:#3a2021;
+    border-color:#673235;
+    color:#ffd7d9;
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main{
+    margin-left:245px;
+    padding:30px 40px;
+    max-width:1550px;
+}
+
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:25px;
+}
+
+.eyebrow{
+    font-size:8px;
+    font-weight:800;
+    letter-spacing:.17em;
+    color:#817d75;
+}
+
+.topbar h1{
+    margin-top:5px;
+    font-family:"Manrope",sans-serif;
+    font-size:30px;
+    font-weight:800;
+}
+
+.system-status{
+    padding:9px 13px;
+    border-radius:20px;
+    background:#fffdf9;
+    border:1px solid #ded8cd;
+    color:#4d9569;
+    font-size:9px;
+    font-weight:700;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.emergency-hero{
+    position:relative;
+    overflow:hidden;
+    min-height:300px;
+    padding:42px;
+    border-radius:25px;
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            #5b3435 0%,
+            #332425 35%,
+            #191817 75%
+        );
+    color:#fff;
+    box-shadow:0 25px 60px rgba(30,27,21,.14);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.emergency-hero::after{
+    content:"";
+    position:absolute;
+    width:420px;
+    height:420px;
+    right:-170px;
+    top:-190px;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:50%;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:650px;
+}
+
+.hero-content h2{
+    margin:14px 0;
+    font-family:"Manrope",sans-serif;
+    font-size:48px;
+    line-height:1.04;
+}
+
+.hero-content h2 span{
+    color:#d46a70;
+}
+
+.hero-content p{
+    max-width:570px;
+    color:#b8b0aa;
+    font-size:10px;
+    line-height:1.8;
+}
+
+.status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:7px 10px;
+    border-radius:20px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);
+    font-size:8px;
+    font-weight:800;
+}
+
+.status-dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#5fc485;
+    box-shadow:0 0 10px #5fc485;
+}
+
+
+/* =====================================================
+   SOS BUTTON
+===================================================== */
+
+.sos-center{
+    position:relative;
+    z-index:3;
+    width:230px;
+    height:230px;
+    display:grid;
+    place-items:center;
+    margin-right:30px;
+}
+
+.sos-ring{
+    position:absolute;
+    border-radius:50%;
+    border:1px solid rgba(212,106,112,.25);
+}
+
+.ring1{
+    width:120px;
+    height:120px;
+}
+
+.ring2{
+    width:175px;
+    height:175px;
+}
+
+.ring3{
+    width:225px;
+    height:225px;
+}
+
+.sos-main{
+    width:92px;
+    height:92px;
+    border:0;
+    border-radius:50%;
+    background:#c9343d;
+    color:#fff;
+    cursor:pointer;
+    font-size:12px;
+    font-weight:900;
+    box-shadow:0 15px 45px rgba(201,52,61,.35);
+    animation:pulse 2.4s infinite;
+    position:relative;
+    z-index:5;
+}
+
+@keyframes pulse{
+    0%{
+        box-shadow:
+        0 0 0 0 rgba(201,52,61,.45),
+        0 15px 45px rgba(201,52,61,.3);
+    }
+
+    70%{
+        box-shadow:
+        0 0 0 20px rgba(201,52,61,0),
+        0 15px 45px rgba(201,52,61,.3);
+    }
+
+    100%{
+        box-shadow:
+        0 0 0 0 rgba(201,52,61,0),
+        0 15px 45px rgba(201,52,61,.3);
+    }
+}
+
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+
+.section{
+    margin-top:32px;
+}
+
+.section-title{
+    margin:6px 0 15px;
+    font-family:"Manrope",sans-serif;
+    font-size:22px;
+}
+
+
+/* =====================================================
+   SERVICE CARDS
+===================================================== */
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.service-card{
+    padding:20px;
+    background:#fffdf9;
+    border:1px solid #ded8cd;
+    border-radius:16px;
+    transition:.25s;
+}
+
+.service-card:hover{
+    transform:translateY(-5px);
+    border-color:#c9a76a;
+    box-shadow:0 18px 40px rgba(35,31,24,.09);
+}
+
+.service-icon{
+    width:44px;
+    height:44px;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    background:#eee9df;
+    font-size:18px;
+}
+
+.service-card h3{
+    margin-top:15px;
+    font-family:"Manrope",sans-serif;
+    font-size:15px;
+}
+
+.service-card p{
+    margin-top:6px;
+    min-height:45px;
+    color:#817d75;
+    font-size:8px;
+    line-height:1.7;
+}
+
+.service-button{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    border:0;
+    border-radius:9px;
+    background:#171715;
+    color:#fff;
+    cursor:pointer;
+    font-size:8px;
+    font-weight:800;
+    transition:.2s;
+}
+
+.service-button:hover{
+    background:#c9a76a;
+    color:#171715;
+}
+
+
+/* =====================================================
+   ACTIVE SOS
+===================================================== */
+
+.active-panel{
+    display:none;
+    margin-top:14px;
+    padding:20px;
+    border-radius:16px;
+    background:#fff1f1;
+    border:1px solid #e4b7b9;
+}
+
+.active-panel.show{
+    display:block;
+}
+
+.active-panel h3{
+    color:#a72932;
+    font-family:"Manrope",sans-serif;
+    font-size:16px;
+}
+
+.active-panel p{
+    margin-top:7px;
+    color:#6d4a4c;
+    font-size:9px;
+    line-height:1.7;
+}
+
+.deactivate-btn{
+    margin-top:14px;
+    padding:10px 15px;
+    border:0;
+    border-radius:9px;
+    background:#a72932;
+    color:#fff;
+    cursor:pointer;
+    font-size:8px;
+    font-weight:800;
+}
+
+
+/* =====================================================
+   INSTRUCTIONS
+===================================================== */
+
+.instruction-grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:12px;
+}
+
+.instruction-card{
+    padding:22px;
+    background:#fffdf9;
+    border:1px solid #ded8cd;
+    border-radius:16px;
+}
+
+.instruction-card h3{
+    margin:7px 0 15px;
+    font-family:"Manrope",sans-serif;
+    font-size:18px;
+}
+
+.step{
+    display:flex;
+    gap:12px;
+    padding:11px 0;
+    border-bottom:1px solid #eee9df;
+}
+
+.step:last-child{
+    border-bottom:0;
+}
+
+.step-number{
+    min-width:26px;
+    height:26px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#eee9df;
+    font-size:9px;
+    font-weight:900;
+}
+
+.step strong{
+    display:block;
+    font-size:10px;
+}
+
+.step span{
+    display:block;
+    margin-top:3px;
+    color:#817d75;
+    font-size:8px;
+    line-height:1.5;
+}
+
+
+/* =====================================================
+   CONTACTS
+===================================================== */
+
+.contact-list{
+    display:grid;
+    gap:8px;
+}
+
+.contact{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px;
+    border-radius:11px;
+    background:#f4f1eb;
+}
+
+.contact-info{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.contact-icon{
+    width:34px;
+    height:34px;
+    display:grid;
+    place-items:center;
+    border-radius:9px;
+    background:#171715;
+    color:#fff;
+    font-size:13px;
+}
+
+.contact strong{
+    display:block;
+    font-size:9px;
+}
+
+.contact span{
+    display:block;
+    margin-top:3px;
+    color:#817d75;
+    font-size:7px;
+}
+
+.call-btn{
+    padding:8px 10px;
+    border:0;
+    border-radius:8px;
+    background:#c9a76a;
+    color:#171715;
+    cursor:pointer;
+    font-size:8px;
+    font-weight:900;
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:5000;
+    display:grid;
+    place-items:center;
+    padding:20px;
+    background:rgba(0,0,0,.72);
+    backdrop-filter:blur(8px);
+    opacity:0;
+    visibility:hidden;
+    transition:.2s;
+}
+
+.modal.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.modal-box{
+    width:min(440px,100%);
+    padding:30px;
+    text-align:center;
+    background:#fffdf9;
+    border-radius:22px;
+    box-shadow:0 30px 80px rgba(0,0,0,.3);
+}
+
+.modal-icon{
+    width:70px;
+    height:70px;
+    margin:auto;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#c9343d;
+    color:#fff;
+    font-size:13px;
+    font-weight:900;
+    box-shadow:0 12px 35px rgba(201,52,61,.3);
+}
+
+.modal-box h2{
+    margin-top:15px;
+    font-family:"Manrope",sans-serif;
+    font-size:23px;
+}
+
+.modal-box p{
+    margin-top:8px;
+    color:#817d75;
+    font-size:9px;
+    line-height:1.7;
+}
+
+.countdown{
+    margin:18px 0;
+    font-family:"Manrope",sans-serif;
+    font-size:40px;
+    font-weight:800;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+}
+
+.modal-btn{
+    padding:11px 16px;
+    border:0;
+    border-radius:9px;
+    cursor:pointer;
+    font-size:9px;
+    font-weight:800;
+}
+
+.cancel-btn{
+    background:#eee9df;
+}
+
+.confirm-btn{
+    background:#c9343d;
+    color:#fff;
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:6000;
+    padding:12px 16px;
+    border-radius:10px;
+    background:#171715;
+    color:#fff;
+    font-size:9px;
+    opacity:0;
+    transform:translateY(15px);
+    pointer-events:none;
+    transition:.25s;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1100px){
+
+    .service-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .sos-center{
+        transform:scale(.8);
+        margin-right:0;
+    }
+}
+
+@media(max-width:850px){
+
+    .sidebar{
+        width:72px;
+        padding:18px 9px;
+    }
+
+    .brand{
+        justify-content:center;
+    }
+
+    .brand-text,
+    .user-info,
+    .navigation .nav-text,
+    .sidebar-btn span{
+        display:none;
+    }
+
+    .user-box{
+        justify-content:center;
+    }
+
+    .navigation a{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:72px;
+        padding:22px;
+    }
+
+    .emergency-hero{
+        padding:32px;
+    }
+
+    .sos-center{
+        display:none;
+    }
+
+    .instruction-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .main{
+        padding:15px;
+    }
+
+    .system-status{
+        display:none;
+    }
+
+    .topbar h1{
+        font-size:25px;
+    }
+
+    .emergency-hero{
+        padding:27px;
+        min-height:350px;
+        border-radius:20px;
+    }
+
+    .hero-content h2{
+        font-size:38px;
+    }
+
+    .service-grid{
+        grid-template-columns:1fr;
+    }
+
+    .modal-box{
+        padding:24px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+<a href="index.html" class="brand">
+
+    <div class="brand-logo">✦</div>
+
+    <div class="brand-text">
+
+        <div class="brand-title">
+            CAMPUS SOS
+        </div>
+
+        <div class="brand-subtitle">
+            SAFETY COMMAND CENTER
+        </div>
+
+    </div>
+
+</a>
+
+
+<div class="user-box">
+
+    <div class="avatar">S</div>
+
+    <div class="user-info">
+
+        <strong>Sameer</strong>
+
+        <span>BCA · Section D</span>
+
+    </div>
+
+    <div class="online-dot"></div>
+
+</div>
+
+
+<nav class="navigation">
+
+<a href="index.html">
+    <span class="nav-icon">⌂</span>
+    <span class="nav-text">Overview</span>
+</a>
+
+<a href="emergency.html" class="active">
+    <span class="nav-icon">◉</span>
+    <span class="nav-text">Emergency Hub</span>
+</a>
+
+<a href="map.html">
+    <span class="nav-icon">⌖</span>
+    <span class="nav-text">Campus Map</span>
+</a>
+
+<a href="report.html">
+    <span class="nav-icon">▱</span>
+    <span class="nav-text">Incident Report</span>
+</a>
+
+<a href="contacts.html">
+    <span class="nav-icon">☎</span>
+    <span class="nav-text">Safety Contacts</span>
+</a>
+
+<a href="guide.html">
+    <span class="nav-icon">✚</span>
+    <span class="nav-text">Safety Guide</span>
+</a>
+
+<a href="profile.html">
+    <span class="nav-icon">◎</span>
+    <span class="nav-text">Profile & Settings</span>
+</a>
+
+</nav>
+
+
+<div class="sidebar-bottom">
+
+<button
+    class="sidebar-btn sidebar-sos"
+    onclick="openSOS()">
+
+    🆘
+    <span>Emergency SOS</span>
+
+</button>
+
+<button
+    class="sidebar-btn"
+    onclick="goProfile()">
+
+    ◐
+    <span>Settings</span>
+
+</button>
+
+</div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+<header class="topbar">
+
+<div>
+
+<span class="eyebrow">
+CAMPUS / EMERGENCY RESPONSE
+</span>
+
+<h1>
+Emergency Hub
+</h1>
+
+</div>
+
+<div class="system-status">
+● Response system ready
+</div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="emergency-hero">
+
+
+<div class="hero-content">
+
+<div class="status-badge">
+
+<span class="status-dot"></span>
+
+EMERGENCY NETWORK ONLINE
+
+</div>
+
+
+<h2>
+
+Immediate help,
+<br>
+
+<span>without confusion.</span>
+
+</h2>
+
+
+<p>
+
+Use the emergency hub to activate the campus
+SOS workflow, contact safety services, or access
+critical emergency guidance.
+
+</p>
+
+</div>
+
+
+<div class="sos-center">
+
+<div class="sos-ring ring3"></div>
+<div class="sos-ring ring2"></div>
+<div class="sos-ring ring1"></div>
+
+<button
+    class="sos-main"
+    onclick="openSOS()">
+
+    🆘
+    <br>
+    ACTIVATE SOS
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ACTIVE SOS
+===================================================== -->
+
+<div
+    class="active-panel"
+    id="activePanel">
+
+<h3>
+🆘 SOS RESPONSE ACTIVE
+</h3>
+
+<p id="activeMessage">
+Your emergency workflow has been activated.
+The SOS event has been recorded locally for
+this academic prototype.
+</p>
+
+<button
+    class="deactivate-btn"
+    onclick="deactivateSOS()">
+
+    Deactivate Demo SOS
+
+</button>
+
+</div>
+
+
+
+<!-- =====================================================
+     EMERGENCY SERVICES
+===================================================== -->
+
+<section class="section">
+
+<span class="eyebrow">
+EMERGENCY SERVICES
+</span>
+
+<h2 class="section-title">
+Choose assistance
+</h2>
+
+
+<div class="service-grid">
+
+
+<!-- MEDICAL -->
+
+<div class="service-card">
+
+<div class="service-icon">
+🏥
+</div>
+
+<h3>
+Medical Assistance
+</h3>
+
+<p>
+For injury, illness or any medical
+emergency requiring immediate attention.
+</p>
+
+<button
+    class="service-button"
+    onclick="callService('medical')">
+
+    📞 Request Medical Help
+
+</button>
+
+</div>
+
+
+
+<!-- FIRE -->
+
+<div class="service-card">
+
+<div class="service-icon">
+🔥
+</div>
+
+<h3>
+Fire Emergency
+</h3>
+
+<p>
+Use this option during fire, smoke or
+campus evacuation situations.
+</p>
+
+<button
+    class="service-button"
+    onclick="callService('fire')">
+
+    📞 Start Fire Response
+
+</button>
+
+</div>
+
+
+
+<!-- SECURITY -->
+
+<div class="service-card">
+
+<div class="service-icon">
+👮
+</div>
+
+<h3>
+Campus Security
+</h3>
+
+<p>
+Connect with campus security for
+immediate safety or suspicious activity.
+</p>
+
+<button
+    class="service-button"
+    onclick="callService('security')">
+
+    📞 Contact Security
+
+</button>
+
+</div>
+
+
+
+<!-- REPORT -->
+
+<div class="service-card">
+
+<div class="service-icon">
+⚑
+</div>
+
+<h3>
+Report Incident
+</h3>
+
+<p>
+Report a safety concern, suspicious
+activity or campus incident.
+</p>
+
+<button
+    class="service-button"
+    onclick="openIncidentReport()">
+
+    📝 Report Incident
+
+</button>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RESPONSE INSTRUCTIONS
+===================================================== -->
+
+<section class="section">
+
+<div class="instruction-grid">
+
+
+<div class="instruction-card">
+
+<span class="eyebrow">
+EMERGENCY PROTOCOL
+</span>
+
+<h3>
+What happens after SOS?
+</h3>
+
+
+<div class="step">
+
+<div class="step-number">01</div>
+
+<div>
+
+<strong>
+Confirmation
+</strong>
+
+<span>
+A five-second confirmation window prevents accidental SOS activation.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">02</div>
+
+<div>
+
+<strong>
+Manual Activation
+</strong>
+
+<span>
+After the countdown, press Confirm SOS to activate the response.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">03</div>
+
+<div>
+
+<strong>
+Response Status
+</strong>
+
+<span>
+The Emergency Hub displays an active SOS response status.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">04</div>
+
+<div>
+
+<strong>
+Contact Assistance
+</strong>
+
+<span>
+Use the emergency service buttons to contact the appropriate service.
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- QUICK CONTACT -->
+
+<div class="instruction-card">
+
+<span class="eyebrow">
+QUICK CONTACT
+</span>
+
+<h3>
+Emergency numbers
+</h3>
+
+
+<div class="contact-list">
+
+
+<div class="contact">
+
+<div class="contact-info">
+
+<div class="contact-icon">
+🏥
+</div>
+
+<div>
+
+<strong>
+Medical Emergency
+</strong>
+
+<span>
+National medical emergency
+</span>
+
+</div>
+
+</div>
+
+<button
+class="call-btn"
+onclick="callNumber('Medical Desk')">
+
+CALL
+
+</button>
+
+</div>
+
+
+
+<div class="contact">
+
+<div class="contact-info">
+
+<div class="contact-icon">
+🔥
+</div>
+
+<div>
+
+<strong>
+Fire Department
+</strong>
+
+<span>
+Fire emergency response
+</span>
+
+</div>
+
+</div>
+
+<button
+class="call-btn"
+onclick="callNumber('Fire Department')">
+
+CALL
+
+</button>
+
+</div>
+
+
+
+<div class="contact">
+
+<div class="contact-info">
+
+<div class="contact-icon">
+👮
+</div>
+
+<div>
+
+<strong>
+Emergency Services
+</strong>
+
+<span>
+National emergency number
+</span>
+
+</div>
+
+</div>
+
+<button
+class="call-btn"
+onclick="callNumber('Emergency Services')">
+
+CALL
+
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     EXTRA NAVIGATION
+===================================================== -->
+
+<section class="section">
+
+<div class="instruction-grid">
+
+
+<div class="instruction-card">
+
+<span class="eyebrow">
+CAMPUS SAFETY
+</span>
+
+<h3>
+Need to find a safe location?
+</h3>
+
+<p style="
+color:#817d75;
+font-size:9px;
+line-height:1.8;
+">
+
+Open the campus map to locate COER University
+and access the interactive campus navigation.
+
+</p>
+
+<button
+class="service-button"
+onclick="openCampusMap()">
+
+📍 Open Campus Map
+
+</button>
+
+</div>
+
+
+<div class="instruction-card">
+
+<span class="eyebrow">
+IMPORTANT
+</span>
+
+<h3>
+Use SOS only when needed
+</h3>
+
+<p style="
+color:#817d75;
+font-size:9px;
+line-height:1.8;
+">
+
+For a genuine emergency, contact the appropriate
+emergency service immediately. This website is an
+academic Campus SOS prototype.
+
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     SOS MODAL
+===================================================== -->
+
+<div
+    class="modal"
+    id="sosModal">
+
+
+<div class="modal-box">
+
+
+<div class="modal-icon">
+SOS
+</div>
+
+
+<h2>
+Confirm Emergency SOS
+</h2>
+
+
+<p>
+
+You are about to activate the Campus SOS response.
+Please confirm only if you require emergency assistance.
+
+</p>
+
+
+<div
+    class="countdown"
+    id="countdown">
+
+05
+
+</div>
+
+
+<p style="font-size:8px;">
+
+Confirmation countdown
+
+</p>
+
+
+<div class="modal-buttons">
+
+
+<button
+    class="modal-btn cancel-btn"
+    onclick="closeSOS()">
+
+    Cancel
+
+</button>
+
+
+<button
+    class="modal-btn confirm-btn"
+    onclick="confirmSOS()">
+
+    Confirm SOS
+
+</button>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    class="toast"
+    id="toast">
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+/* =====================================================
+   CONFIGURATION
+===================================================== */
+
+const EMERGENCY_CONTACTS = {
+
+    medical: {
+        name:"Medical Assistance",
+        number:"108"
+    },
+
+    fire:{
+        name:"Fire Emergency",
+        number:"101"
+    },
+
+    security:{
+        name:"Campus Security",
+        number:"112"
+    },
+
+    emergency:{
+        name:"Emergency Services",
+        number:"112"
+    }
+
+};
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let countdownTimer = null;
+
+let countdownValue = 5;
+
+let audioContext = null;
+
+
+/* =====================================================
+   HELPER
+===================================================== */
+
+function $(id){
+
+    return document.getElementById(id);
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+function showToast(message){
+
+    const toast = $("toast");
+
+    if(!toast) return;
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(
+        toast.hideTimer
+    );
+
+    toast.hideTimer = setTimeout(function(){
+
+        toast.classList.remove("show");
+
+    },2800);
+
+}
+
+
+/* =====================================================
+   SOS SOUND
+===================================================== */
+
+function playSOSSound(){
+
+    try{
+
+        audioContext =
+            audioContext ||
+            new (
+                window.AudioContext ||
+                window.webkitAudioContext
+            )();
+
+        if(
+            audioContext.state ===
+            "suspended"
+        ){
+
+            audioContext.resume();
+
+        }
+
+        const oscillator =
+            audioContext.createOscillator();
+
+        const gain =
+            audioContext.createGain();
+
+        const now =
+            audioContext.currentTime;
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.setValueAtTime(
+            650,
+            now
+        );
+
+        oscillator.frequency.exponentialRampToValueAtTime(
+            1100,
+            now + .18
+        );
+
+        gain.gain.setValueAtTime(
+            .0001,
+            now
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            .16,
+            now + .03
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            .0001,
+            now + .38
+        );
+
+        oscillator.connect(gain);
+
+        gain.connect(
+            audioContext.destination
+        );
+
+        oscillator.start();
+
+        oscillator.stop(
+            now + .38
+        );
+
+    }catch(error){
+
+        console.log(
+            "Audio unavailable:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   OPEN SOS
+===================================================== */
+
+function openSOS(){
+
+    const modal =
+        $("sosModal");
+
+    if(!modal) return;
+
+    clearInterval(
+        countdownTimer
+    );
+
+    countdownValue = 5;
+
+    $("countdown").textContent = "05";
+
+    modal.classList.add("show");
+
+    /*
+       Sound requires user interaction,
+       so this will work when SOS is clicked.
+    */
+
+    playSOSSound();
+
+
+    countdownTimer =
+        setInterval(function(){
+
+            countdownValue--;
+
+            if(
+                countdownValue > 0
+            ){
+
+                $("countdown").textContent =
+                    String(countdownValue)
+                    .padStart(2,"0");
+
+            }else{
+
+                clearInterval(
+                    countdownTimer
+                );
+
+                countdownTimer = null;
+
+                /*
+                   IMPORTANT:
+                   SOS does NOT automatically activate.
+                */
+
+                $("countdown").textContent =
+                    "READY";
+
+            }
+
+        },1000);
+
+}
+
+
+/* =====================================================
+   CANCEL SOS
+===================================================== */
+
+function closeSOS(){
+
+    clearInterval(
+        countdownTimer
+    );
+
+    countdownTimer = null;
+
+    $("sosModal")
+        .classList
+        .remove("show");
+
+    $("countdown")
+        .textContent = "05";
+
+    showToast(
+        "SOS request cancelled"
+    );
+
+}
+
+
+/* =====================================================
+   CONFIRM SOS
+===================================================== */
+
+function confirmSOS(){
+
+    clearInterval(
+        countdownTimer
+    );
+
+    countdownTimer = null;
+
+
+    localStorage.setItem(
+        "sosActive",
+        "true"
+    );
+
+    localStorage.setItem(
+        "sosTime",
+        new Date().toISOString()
+    );
+
+
+    playSOSSound();
+
+
+    $("sosModal")
+        .classList
+        .remove("show");
+
+
+    $("activePanel")
+        .classList
+        .add("show");
+
+
+    showToast(
+        "🆘 SOS response activated"
+    );
+
+
+    setTimeout(function(){
+
+        $("activePanel")
+            .scrollIntoView({
+                behavior:"smooth",
+                block:"center"
+            });
+
+    },150);
+
+}
+
+
+/* =====================================================
+   DEACTIVATE SOS
+===================================================== */
+
+function deactivateSOS(){
+
+    localStorage.removeItem(
+        "sosActive"
+    );
+
+    localStorage.removeItem(
+        "sosTime"
+    );
+
+    $("activePanel")
+        .classList
+        .remove("show");
+
+    showToast(
+        "Demo SOS deactivated"
+    );
+
+}
+
+
+/* =====================================================
+   SERVICE CALL
+===================================================== */
+
+function callService(service){
+
+    const contact =
+        EMERGENCY_CONTACTS[service];
+
+    if(!contact){
+
+        showToast(
+            "Emergency contact unavailable"
+        );
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+            "Call " +
+            contact.name +
+            "?\n\nNumber: " +
+            contact.number
+        );
+
+
+    if(!confirmed){
+
+        showToast(
+            "Call cancelled"
+        );
+
+        return;
+
+    }
+
+
+    makeCall(
+        contact.number,
+        contact.name
+    );
+
+}
+
+
+/* =====================================================
+   PHONE CALL
+===================================================== */
+
+function makeCall(number,name){
+
+    showToast(
+        "Calling " +
+        name +
+        "..."
+    );
+
+    setTimeout(function(){
+
+        window.location.href =
+            "tel:" + number;
+
+    },250);
+
+}
+
+
+/* =====================================================
+   QUICK CALL BUTTONS
+===================================================== */
+
+function callNumber(name){
+
+    let number = "";
+
+    if(
+        name ===
+        "Medical Desk"
+    ){
+
+        number =
+            EMERGENCY_CONTACTS
+            .medical
+            .number;
+
+    }
+
+    else if(
+        name ===
+        "Fire Department"
+    ){
+
+        number =
+            EMERGENCY_CONTACTS
+            .fire
+            .number;
+
+    }
+
+    else if(
+        name ===
+        "Emergency Services"
+    ){
+
+        number =
+            EMERGENCY_CONTACTS
+            .emergency
+            .number;
+
+    }
+
+
+    if(!number){
+
+        showToast(
+            "Contact number unavailable"
+        );
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+            "Call " +
+            name +
+            "?\n\nNumber: " +
+            number
+        );
+
+
+    if(!confirmed){
+
+        showToast(
+            "Call cancelled"
+        );
+
+        return;
+
+    }
+
+
+    makeCall(
+        number,
+        name
+    );
+
+}
+
+
+/* =====================================================
+   INCIDENT REPORT
+===================================================== */
+
+function openIncidentReport(){
+
+    window.location.href =
+        "report.html";
+
+}
+
+
+/* =====================================================
+   CAMPUS MAP
+===================================================== */
+
+function openCampusMap(){
+
+    window.location.href =
+        "map.html";
+
+}
+
+
+/* =====================================================
+   PROFILE
+===================================================== */
+
+function goProfile(){
+
+    window.location.href =
+        "profile.html";
+
+}
+
+
+/* =====================================================
+   RESTORE SOS STATE
+===================================================== */
+
+function restoreSOS(){
+
+    const active =
+        localStorage.getItem(
+            "sosActive"
+        );
+
+
+    if(
+        active === "true"
+    ){
+
+        $("activePanel")
+            .classList
+            .add("show");
+
+    }
+
+}
+
+
+/* =====================================================
+   MODAL BACKGROUND CLICK
+===================================================== */
+
+$("sosModal")
+    .addEventListener(
+        "click",
+        function(event){
+
+            if(
+                event.target ===
+                this
+            ){
+
+                closeSOS();
+
+            }
+
+        }
+    );
+
+
+/* =====================================================
+   ESC KEY
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key ===
+            "Escape"
+        ){
+
+            if(
+                $("sosModal")
+                .classList
+                .contains("show")
+            ){
+
+                closeSOS();
+
+            }
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+restoreSOS();
+
+</script>
+
+</body>
+</html>
